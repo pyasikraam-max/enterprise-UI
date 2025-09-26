@@ -11,6 +11,7 @@ import { environment } from '../../../environment/environment';
 
 @Component({
     selector: 'app-products',
+    standalone:true,
     imports: [CommonModule, TranslateModule, MATERIAL_IMPORTS],
     templateUrl: './products.component.html',
     styleUrl: './products.component.scss',

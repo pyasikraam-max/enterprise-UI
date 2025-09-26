@@ -13,6 +13,7 @@ register();
  */
 @Component({
     selector: 'app-image-carousel',
+    standalone:true,
     imports: [CommonModule],
     schemas: [CUSTOM_ELEMENTS_SCHEMA],
     templateUrl: './image-carousel.component.html',

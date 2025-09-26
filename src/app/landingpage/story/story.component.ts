@@ -39,6 +39,7 @@ export interface StorySection {
  */
 @Component({
     selector: 'app-story',
+    standalone:true,
     imports: [CommonModule, TranslateModule],
     templateUrl: './story.component.html',
     styleUrl: './story.component.scss'

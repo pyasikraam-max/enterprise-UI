@@ -11,6 +11,7 @@ import { CommonModule } from '@angular/common';
  */
 @Component({
     selector: 'app-landingpage',
+    standalone:true,
     imports: [RouterOutlet, TranslateModule, HeaderComponent, CommonModule],
     templateUrl: './landingpage.component.html',
     styleUrl: './landingpage.component.scss'

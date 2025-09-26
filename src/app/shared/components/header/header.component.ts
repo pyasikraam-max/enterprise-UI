@@ -15,6 +15,7 @@ import { ConfigService } from '../../services/config.service';
  */
 @Component({
     selector: 'app-header',
+    standalone:true,
     imports: [CommonModule, MATERIAL_IMPORTS, TranslateModule],
     templateUrl: './header.component.html',
     styleUrl: './header.component.scss'

@@ -20,6 +20,7 @@ export interface ContactForm {
  */
 @Component({
     selector: 'app-contact',
+    standalone:true,
     imports: [CommonModule, TranslateModule, FormsModule, ReactiveFormsModule],
     templateUrl: './contact.component.html',
     styleUrl: './contact.component.scss'

@@ -10,6 +10,7 @@ import { Recipe } from '../../shared/models/types';
  */
 @Component({
     selector: 'app-recipes',
+    standalone:true,
     imports: [CommonModule, TranslateModule],
     templateUrl: './recipes.component.html',
     styleUrl: './recipes.component.scss'

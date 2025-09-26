@@ -13,6 +13,7 @@ import { MATERIAL_IMPORTS } from '../../shared/files/material.component';
  */
 @Component({
     selector: 'app-home',
+    standalone:true,
     imports: [TranslateModule, CommonModule, ImageCarouselComponent, MATERIAL_IMPORTS],
     templateUrl: './home.component.html',
     styleUrl: './home.component.scss'

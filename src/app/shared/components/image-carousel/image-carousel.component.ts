@@ -12,12 +12,11 @@ register();
  * with navigation controls and automatic sliding capabilities.
  */
 @Component({
-  selector: 'app-image-carousel',
-  standalone: true,
-  imports: [CommonModule],
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
-  templateUrl: './image-carousel.component.html',
-  styleUrl: './image-carousel.component.scss'
+    selector: 'app-image-carousel',
+    imports: [CommonModule],
+    schemas: [CUSTOM_ELEMENTS_SCHEMA],
+    templateUrl: './image-carousel.component.html',
+    styleUrl: './image-carousel.component.scss'
 })
 export class ImageCarouselComponent implements OnInit, OnDestroy {
   /**

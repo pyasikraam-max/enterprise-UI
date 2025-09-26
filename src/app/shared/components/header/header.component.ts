@@ -14,11 +14,10 @@ import { ConfigService } from '../../services/config.service';
  * and accessing authentication dialogs.
  */
 @Component({
-  selector: 'app-header',
-  standalone: true,
-  imports: [CommonModule, MATERIAL_IMPORTS, TranslateModule],
-  templateUrl: './header.component.html',
-  styleUrl: './header.component.scss'
+    selector: 'app-header',
+    imports: [CommonModule, MATERIAL_IMPORTS, TranslateModule],
+    templateUrl: './header.component.html',
+    styleUrl: './header.component.scss'
 })
 export class HeaderComponent {
   /**

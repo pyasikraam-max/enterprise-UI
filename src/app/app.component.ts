@@ -9,11 +9,10 @@ import { NgHttpLoaderComponent } from 'ng-http-loader';
  * and contains the root router outlet.
  */
 @Component({
-  selector: 'app-root',
-  standalone: true,
-  imports: [RouterOutlet,NgHttpLoaderComponent,CommonModule],
-  templateUrl: './app.component.html',
-  styleUrl: './app.component.scss',
+    selector: 'app-root',
+    imports: [RouterOutlet, NgHttpLoaderComponent, CommonModule],
+    templateUrl: './app.component.html',
+    styleUrl: './app.component.scss'
 })
 export class AppComponent {
   /**

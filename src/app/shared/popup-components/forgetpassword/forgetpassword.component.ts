@@ -11,11 +11,10 @@ import { emailValidator } from '../../files/validators-auth.component';
  * Provides a form for users to request a password reset via email.
  */
 @Component({
-  selector: 'app-forgetpassword',
-  standalone: true,
-  imports: [ReactiveFormsModule, CommonModule, AuthHeaderComponent, TranslateModule, MATERIAL_IMPORTS],
-  templateUrl: './forgetpassword.component.html',
-  styleUrl: './forgetpassword.component.scss'
+    selector: 'app-forgetpassword',
+    imports: [ReactiveFormsModule, CommonModule, AuthHeaderComponent, TranslateModule, MATERIAL_IMPORTS],
+    templateUrl: './forgetpassword.component.html',
+    styleUrl: './forgetpassword.component.scss'
 })
 export class ForgetpasswordComponent implements OnInit {
   /**

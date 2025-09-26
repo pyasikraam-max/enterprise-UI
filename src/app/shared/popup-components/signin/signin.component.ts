@@ -12,11 +12,10 @@ import { AuthCredentials } from '../../models/types';
  * Provides a form for users to authenticate with email and password.
  */
 @Component({
-  selector: 'app-signin',
-  standalone: true,
-  imports: [ReactiveFormsModule, CommonModule, AuthHeaderComponent, TranslateModule, MATERIAL_IMPORTS],
-  templateUrl: './signin.component.html',
-  styleUrl: './signin.component.scss'
+    selector: 'app-signin',
+    imports: [ReactiveFormsModule, CommonModule, AuthHeaderComponent, TranslateModule, MATERIAL_IMPORTS],
+    templateUrl: './signin.component.html',
+    styleUrl: './signin.component.scss'
 })
 export class SigninComponent implements OnInit {
   /**

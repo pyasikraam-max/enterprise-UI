@@ -10,11 +10,10 @@ import { RouterOutlet } from '@angular/router';
  * content that requires specific routing beyond the landing page.
  */
 @Component({
-  selector: 'app-pages',
-  standalone: true,
-  imports: [RouterOutlet],
-  templateUrl: './pages.component.html',
-  styleUrl: './pages.component.scss'
+    selector: 'app-pages',
+    imports: [RouterOutlet],
+    templateUrl: './pages.component.html',
+    styleUrl: './pages.component.scss'
 })
 export class PagesComponent {
   // This component acts as a container for page routing

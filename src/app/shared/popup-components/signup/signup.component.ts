@@ -23,11 +23,10 @@ export interface SignUpFormData {
  * Provides a form for new users to create an account.
  */
 @Component({
-  selector: 'app-signup',
-  standalone: true,
-  imports: [ReactiveFormsModule, CommonModule, AuthHeaderComponent, TranslateModule, MATERIAL_IMPORTS],
-  templateUrl: './signup.component.html',
-  styleUrl: './signup.component.scss'
+    selector: 'app-signup',
+    imports: [ReactiveFormsModule, CommonModule, AuthHeaderComponent, TranslateModule, MATERIAL_IMPORTS],
+    templateUrl: './signup.component.html',
+    styleUrl: './signup.component.scss'
 })
 export class SignupComponent implements OnInit {
   /**

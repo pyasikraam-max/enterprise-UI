@@ -10,12 +10,11 @@ import { ProductService } from '../../shared/services/product.service';
 import { environment } from '../../../environment/environment';
 
 @Component({
-  selector: 'app-products',
-  standalone: true,
-  imports: [CommonModule, TranslateModule,MATERIAL_IMPORTS],
-  templateUrl: './products.component.html',
-  styleUrl: './products.component.scss',
-  encapsulation:ViewEncapsulation.None
+    selector: 'app-products',
+    imports: [CommonModule, TranslateModule, MATERIAL_IMPORTS],
+    templateUrl: './products.component.html',
+    styleUrl: './products.component.scss',
+    encapsulation: ViewEncapsulation.None
 })
 export class ProductsComponent implements OnInit {
  

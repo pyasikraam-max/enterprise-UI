@@ -38,11 +38,10 @@ export interface StorySection {
  * of the restaurant through various story sections.
  */
 @Component({
-  selector: 'app-story',
-  standalone: true,
-  imports: [CommonModule, TranslateModule],
-  templateUrl: './story.component.html',
-  styleUrl: './story.component.scss'
+    selector: 'app-story',
+    imports: [CommonModule, TranslateModule],
+    templateUrl: './story.component.html',
+    styleUrl: './story.component.scss'
 })
 export class StoryComponent implements OnInit {
   /**

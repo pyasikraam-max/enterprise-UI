@@ -10,11 +10,10 @@ import { CommonModule } from '@angular/common';
  * It includes the header component and router outlet for child routes.
  */
 @Component({
-  selector: 'app-landingpage',
-  standalone: true,
-  imports: [RouterOutlet, TranslateModule, HeaderComponent, CommonModule],
-  templateUrl: './landingpage.component.html',
-  styleUrl: './landingpage.component.scss'
+    selector: 'app-landingpage',
+    imports: [RouterOutlet, TranslateModule, HeaderComponent, CommonModule],
+    templateUrl: './landingpage.component.html',
+    styleUrl: './landingpage.component.scss'
 })
 export class LandingpageComponent {
   // This component currently doesn't have any specific functionality

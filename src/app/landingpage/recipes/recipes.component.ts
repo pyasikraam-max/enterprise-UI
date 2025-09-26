@@ -9,11 +9,10 @@ import { Recipe } from '../../shared/models/types';
  * and preparation methods for various dishes offered by the restaurant.
  */
 @Component({
-  selector: 'app-recipes',
-  standalone: true,
-  imports: [CommonModule, TranslateModule],
-  templateUrl: './recipes.component.html',
-  styleUrl: './recipes.component.scss'
+    selector: 'app-recipes',
+    imports: [CommonModule, TranslateModule],
+    templateUrl: './recipes.component.html',
+    styleUrl: './recipes.component.scss'
 })
 export class RecipesComponent implements OnInit {
   /**

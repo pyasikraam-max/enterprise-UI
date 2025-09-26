@@ -19,11 +19,10 @@ export interface ContactForm {
  * This component allows users to view contact details and send messages to the restaurant.
  */
 @Component({
-  selector: 'app-contact',
-  standalone: true,
-  imports: [CommonModule, TranslateModule, FormsModule, ReactiveFormsModule],
-  templateUrl: './contact.component.html',
-  styleUrl: './contact.component.scss'
+    selector: 'app-contact',
+    imports: [CommonModule, TranslateModule, FormsModule, ReactiveFormsModule],
+    templateUrl: './contact.component.html',
+    styleUrl: './contact.component.scss'
 })
 export class ContactComponent implements OnInit {
   companyDetails: any;

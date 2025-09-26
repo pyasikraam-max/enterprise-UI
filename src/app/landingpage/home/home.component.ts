@@ -12,11 +12,10 @@ import { MATERIAL_IMPORTS } from '../../shared/files/material.component';
  * an image carousel and shop information.
  */
 @Component({
-  selector: 'app-home',
-  standalone: true,
-  imports: [TranslateModule, CommonModule, ImageCarouselComponent, MATERIAL_IMPORTS],
-  templateUrl: './home.component.html',
-  styleUrl: './home.component.scss'
+    selector: 'app-home',
+    imports: [TranslateModule, CommonModule, ImageCarouselComponent, MATERIAL_IMPORTS],
+    templateUrl: './home.component.html',
+    styleUrl: './home.component.scss'
 })
 export class HomeComponent implements OnInit {
   shopName: string = '';

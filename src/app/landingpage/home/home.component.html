@@ -1,0 +1,20 @@
+<div class="container-fluid height-scroll">
+    <div class="row height-adjust">
+        <div class="col-12">
+            <div class="row h-100 overflow-y-auto">
+                <div class="col-12">
+                    <app-image-carousel [slides]="carouselSlides"></app-image-carousel>
+                </div>
+                <div class="col-12 pt-2 position-relative">
+                    <div class="france-banner-text" style="background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.4) 50%, transparent 100%);">
+                    <p style="text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);text-align: center;">
+                        {{ shopName | translate }}
+                    </p>
+                    </div>
+                    <img src="assets/images/shop.png" alt="Landing Page Image"
+                        class="img-fluid landingpage-image france-banner-img">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

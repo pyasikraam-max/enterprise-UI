@@ -1,0 +1,22 @@
+{
+  "landingPage": {
+    "shopName": "Restaurant Gastronomique",
+    "email-mob-title": "Email/Mobile",
+    "pass-title": "Mot de passe",
+    "sign-in": "Se connecter",
+    "sign-up": "S'inscrire",
+    "forgot-password": "Mot de passe oublié",
+    "home": "Accueil",
+    "products": "Notre Menu",
+    "recipes": "Recettes",
+    "story": "Notre Histoire",
+    "contact": "Contact",
+    "signin": "Se connecter"
+  },
+  "error": {
+    "pass-strength": "Le mot de passe doit contenir au moins 6 caractères",
+    "invalid-email-format": "Le format de l'e-mail fourni est invalide",
+    "unauthorized": "Vous n'êtes pas autorisé à accéder à cette ressource.",
+    "forbidden": "L'accès à cette ressource est interdit."
+  }
+}

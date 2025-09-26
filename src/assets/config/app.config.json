@@ -1,0 +1,11 @@
+{
+  "shopName": "We at Cauvery Electricals provide products with customer first motto",
+  "contactEmail": "contact@restaurant.com",
+  "contactPhone": "+1-555-FOOD",
+  "headerMenus": [
+    { "label": "landingPage.home", "text": "home", "link": "/home", "icon": "home" },
+    { "label": "landingPage.products", "text": "products", "link": "/products", "icon": "restaurant_menu" },
+    { "label": "landingPage.story", "text": "story", "link": "/story", "icon": "article" },
+    { "label": "landingPage.contact", "text": "contact", "link": "/contact", "icon": "contact_page" }
+  ]
+}

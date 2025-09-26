@@ -1,0 +1,62 @@
+.story-section {
+  font-family: 'Montserrat', sans-serif;
+  scroll-behavior: smooth;
+
+  h1, h2, h3, h4, h5,
+  .font-serif {
+    font-family: 'Playfair Display', serif;
+  }
+
+  .font-body {
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  .hover-zoom {
+    transition: transform 0.7s ease;
+    &:hover {
+      transform: scale(1.05);
+    }
+  }
+
+  .max-w-750 {
+    max-width: 750px;
+  }
+
+  .img-fluid{
+    height: 343px;;
+  }
+
+  .text-muted {
+    color: #6c757d;
+    font-size: 1rem;
+  }
+
+  .text-primary {
+    color: #B8860B !important;
+  }
+
+  .bg-primary {
+    background-color: #B8860B !important;
+  }
+
+  .quote-block {
+    position: relative;
+    padding-left: 2rem;
+
+    .quote-mark {
+      font-size: 5rem;
+      line-height: 0;
+      top: 0.2rem;
+      left: 0;
+      color: rgba(184, 134, 11, 0.2);
+      font-family: 'Playfair Display', serif;
+    }
+  }
+
+  .ri-award-line,
+  .ri-book-open-line,
+  .ri-tv-line,
+  .ri-user-star-line {
+    font-size: 2.5rem;
+  }
+}

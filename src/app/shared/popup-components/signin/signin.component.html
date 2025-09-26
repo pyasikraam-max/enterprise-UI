@@ -1,0 +1,34 @@
+<div class="h-100 container-centering">
+    <mat-card class="device-bottom card-class">
+        <form [formGroup]="signinForm" (ngSubmit)="onSubmit()">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-12">
+                        <app-auth-header [authHeader]="authHeader"></app-auth-header>
+                    </div>
+                    <div class="col-12 d-flex justify-content-center align-items-center">
+                        <mat-form-field appearance="outline" class="w-100 mb-3 field-width">
+                            <mat-label>{{ 'landingPage.email-mob-title' | translate }}</mat-label>
+                            <input matInput formControlName="email" type="email">
+                            <mat-error *ngIf="signinForm.get('email')?.hasError('emailInvalid')">
+                                {{ 'error.invalid-email-format' | translate }}
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+                    <div class="col-12 d-flex justify-content-center align-items-center">
+                        <mat-form-field appearance="outline" class="w-100 mb-3 field-width">
+                            <mat-label>{{ 'landingPage.pass-title' | translate }}</mat-label>
+                            <input matInput formControlName="password" type="password">
+                        </mat-form-field>
+                        <mat-error *ngIf="signinForm.get('password')?.hasError('passwordStrength')">
+                            {{ 'error.pass-strength' | translate }}
+                        </mat-error>
+                    </div>
+                    <div class="col-12">
+                        <button mat-raised-button color="primary" class="w-100" (click)="onSubmit()">{{ 'landingPage.sign-in' | translate }}</button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </mat-card>
+</div>

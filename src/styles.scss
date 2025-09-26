@@ -1,0 +1,142 @@
+/* You can add global styles to this file, and also import other style files */
+
+html, body { 
+  height: 100%; 
+  overflow-x: hidden;
+}
+
+body { 
+  margin: 0; 
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Responsive font sizes */
+@media (min-width: 576px) {
+  body {
+    font-size: 15px;
+  }
+}
+
+@media (min-width: 768px) {
+  body {
+    font-size: 16px;
+  }
+}
+
+/* Responsive utilities */
+.container-responsive {
+  padding-left: 15px;
+  padding-right: 15px;
+  
+  @media (min-width: 576px) {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  
+  @media (min-width: 768px) {
+    padding-left: 30px;
+    padding-right: 30px;
+  }
+}
+
+/* Improved responsive text utilities */
+.text-responsive-sm {
+  font-size: 0.875rem;
+  
+  @media (min-width: 768px) {
+    font-size: 1rem;
+  }
+}
+
+.text-responsive-md {
+  font-size: 1rem;
+  
+  @media (min-width: 768px) {
+    font-size: 1.125rem;
+  }
+}
+
+.text-responsive-lg {
+  font-size: 1.25rem;
+  
+  @media (min-width: 768px) {
+    font-size: 1.5rem;
+  }
+  
+  @media (min-width: 992px) {
+    font-size: 1.75rem;
+  }
+}
+
+/* Responsive spacing utilities */
+.mb-responsive {
+  margin-bottom: 1rem;
+  
+  @media (min-width: 768px) {
+    margin-bottom: 1.5rem;
+  }
+  
+  @media (min-width: 992px) {
+    margin-bottom: 2rem;
+  }
+}
+
+.p-responsive {
+  padding: 1rem;
+  
+  @media (min-width: 768px) {
+    padding: 1.5rem;
+  }
+  
+  @media (min-width: 992px) {
+    padding: 2rem;
+  }
+}
+
+/* Responsive image utility */
+.img-responsive {
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  object-fit: cover;
+}
+
+/* Ensure smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Responsive breakpoint visibility utilities */
+.visible-xs-only {
+  display: block !important;
+  
+  @media (min-width: 576px) {
+    display: none !important;
+  }
+}
+
+.visible-sm-up {
+  display: none !important;
+  
+  @media (min-width: 576px) {
+    display: block !important;
+  }
+}
+
+.visible-md-up {
+  display: none !important;
+  
+  @media (min-width: 768px) {
+    display: block !important;
+  }
+}
+
+.visible-lg-up {
+  display: none !important;
+  
+  @media (min-width: 992px) {
+    display: block !important;
+  }
+}

@@ -1,0 +1,49 @@
+.header-dropdown-position {
+    position: absolute;
+    right: 0;
+    top: 100%;
+    background: white;
+    padding: 8px;
+    border-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    min-width: 160px;
+    margin-top: 4px;
+    z-index: 100;
+}
+
+.header-dropdown-position-device {
+    
+}
+
+.cursor-style {
+    cursor: pointer;
+}
+
+.header-logo {
+    height: 100px;
+    width: 100px;
+}
+
+.header-menu-adjust {
+    padding: 0px 20px 0px 20px;
+    cursor: pointer;
+}
+
+.header-menu-adjust-device-screens {
+    padding: 20px;
+    cursor: pointer;
+}
+
+.burger-icon {
+    font-size: 32px;
+    cursor: pointer;
+}
+
+.burger-dropdown-container {
+    position: absolute;
+    top: 100px;
+    width: 100%;
+    height: calc(100% - 100px);
+    z-index: 2;
+    background: var(--white);
+}

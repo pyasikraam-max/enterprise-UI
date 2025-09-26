@@ -1,0 +1,314 @@
+{
+  "menu": [
+    {
+      "name": "Indian",
+      "icon": "../../assets/images/indian.jpg",
+      "group": "Main Dish",
+      "submenu": [
+        {
+          "item": "Poulet Tikka Masala"
+        },
+        {
+          "item": "Butter Chicken"
+        },
+        {
+          "item": "Poulet Curry"
+        },
+        {
+          "item": "Palak Paneer"
+        },
+        {
+          "item": "Briyani Poulet"
+        },
+        {
+          "item": "Briyani Legumes"
+        }
+      ]
+    },
+    {
+      "name": "Italian",
+      "icon": "../../assets/images/food2.jpg",
+      "group": "Main Dish",
+      "submenu": [
+        {
+          "item": "Pasta Carbonara"
+        },
+        {
+          "item": "Pasta Bolognese"
+        },
+        {
+          "item": "Pasta Champignons"
+        },
+        {
+          "item": "Pasta Gorgonzella"
+        },
+        {
+          "item": "All Pastas with parmesan cheese"
+        },
+        {
+          "item": "Lasagna (optional, chef's decision)"
+        },
+        {
+          "item": "Gratin (optional, chef's decision)"
+        }
+      ]
+    },
+    {
+      "name": "Sandwiches",
+      "icon": "../../assets/images/food1.jpg",
+      "group": "Sides & Fillings",
+      "submenu": [
+        {
+          "item": "Tacos – 1 viande, 2 viandes, 3 viandes (Price increases by 1 euro)"
+        },
+        {
+          "item": "Galette"
+        },
+        {
+          "item": "Classique"
+        }
+      ]
+    },
+    {
+      "name": "Viandes",
+      "icon": "../../assets/images/viandes.jpg",
+      "group": "Sides & Fillings",
+      "submenu": [
+        {
+          "item": "Escalope"
+        },
+        {
+          "item": "Viande Hachée"
+        },
+        {
+          "item": "Cordon Bleu"
+        },
+        {
+          "item": "Tandoori"
+        },
+        {
+          "item": "Curry"
+        },
+        {
+          "item": "Merguez"
+        },
+        {
+          "item": "Grec"
+        },
+        {
+          "item": "Tenders"
+        },
+        {
+          "item": "Chorizo"
+        }
+      ]
+    },
+    {
+      "name": "Crudites",
+      "icon": "../../assets/images/crudites.jpg",
+      "group": "Main Dish",
+      "submenu": [
+        {
+          "item": "Tomates"
+        },
+        {
+          "item": "Olives"
+        },
+        {
+          "item": "Poivrons"
+        },
+        {
+          "item": "Salade"
+        },
+        {
+          "item": "Oignons"
+        },
+        {
+          "item": "Maïs"
+        },
+        {
+          "item": "Champignons"
+        },
+        {
+          "item": "Cornichons"
+        }
+      ]
+    },
+    {
+      "name": "Fromages",
+      "icon": "../../assets/images/food3.jpg",
+      "group": "Main Dish",
+      "submenu": [
+        {
+          "item": "Kiri"
+        },
+        {
+          "item": "Boursin"
+        },
+        {
+          "item": "Cheddar"
+        },
+        {
+          "item": "Chevre"
+        },
+        {
+          "item": "Emmental"
+        },
+        {
+          "item": "Bleu"
+        },
+        {
+          "item": "Mozzarella"
+        },
+        {
+          "item": "Reblochon"
+        },
+        {
+          "item": "Raclette"
+        },
+        {
+          "item": "Extra fromage 1 euro per choice"
+        }
+      ]
+    },
+    {
+      "name": "Fried Chicken",
+      "icon": "../../assets/images/indian.jpg",
+      "group": "Main Dish",
+      "submenu": [
+        {
+          "item": "8 Tenders + 8 Wings or 16 Wings (Avec Boisson 33cl *2 and Frite)"
+        },
+        {
+          "item": "15 Tender + 15 Wings (1.5L Boisson + 4 Frites)"
+        },
+        {
+          "item": "20 Tender (1.5 L Boisson + 4 Frites)"
+        },
+        {
+          "item": "4 Cuisses, 4 Pilons, 8 Wings, 8 Tenders (1.5 L Boisson + 4 Frites)"
+        },
+        {
+          "item": "30 Wings (1.5 L Boisson + 4 Frites)"
+        },
+        {
+          "item": "6 Cuisses, 6 Pilons, 12 Wings, 12 Tenders (1.5 L Boisson + 4 Frites)"
+        },
+        {
+          "item": "10 Wings - 10.5 Euros (Avec Frites)"
+        },
+        {
+          "item": "6 Wings - 8 Euros (Avec Frites)"
+        },
+        {
+          "item": "10 Tenders - 11.50 Euros (Avec Frites)"
+        },
+        {
+          "item": "5 Tenders - 8.50 Euros (Avec Frites)"
+        }
+      ]
+    },
+    {
+      "name": "Cheese Naan",
+      "icon": "../../assets/images/cheese_naan.jpg",
+      "group": "Sides & Fillings",
+      "submenu": [
+        {
+          "item": "Naan Fromage avec trois steak"
+        },
+        {
+          "item": "Naan Fromage avec Kebab"
+        },
+        {
+          "item": "Naan Chicken - 4 Tenders"
+        },
+        {
+          "item": "Naan Tandoori - Tandoori Chicken"
+        },
+        {
+          "item": "Naan Curry - Curry Chicken"
+        }
+      ]
+    },
+    {
+      "name": "Burgers - Normal",
+      "icon": "../../assets/images/burger.jpg",
+      "group": "Sides & Fillings",
+      "submenu": [
+        {
+          "item": "Chicken Fillet - Escalope de poulet panné avec fromage (cheddar)"
+        },
+        {
+          "item": "Grill Pepper - Escalope de poulet grillée épicée avec cheddar"
+        },
+        {
+          "item": "Country Burger - Steak + galette de pomme de terre avec cheddar"
+        },
+        {
+          "item": "Big Tender - Deux escalopes de poulet pannées avec fromage"
+        },
+        {
+          "item": "Big Pepper - Deux escalopes de poulet grillées avec fromage"
+        }
+      ]
+    },
+    {
+      "name": "Burgers - Naan",
+      "icon": "../../assets/images/burger.jpg",
+      "group": "Sides & Fillings",
+      "submenu": [
+        {
+          "item": "Chevre Meal - Steak 90g avec chevre miel"
+        },
+        {
+          "item": "Naan Boursin - 2x Steak 90g avec cheddar et boursin"
+        },
+        {
+          "item": "Nan Grillie - Deux escalopes de poulet pannées avec fromage"
+        },
+        {
+          "item": "Nan Fillet - Escalope de poulet panné avec fromage (cheddar)"
+        }
+      ]
+    },
+    {
+      "name": "Desserts",
+      "icon": "../../assets/images/desserts.jpg",
+      "group": "Desserts & Beverages",
+      "submenu": [
+        {
+          "item": "Tiramisu"
+        },
+        {
+          "item": "Lassi Mangue"
+        },
+        {
+          "item": "Lassi Rouge"
+        },
+        {
+          "item": "Optional Indian and Italian desserts according to chef's decision"
+        }
+      ]
+    },
+    {
+      "name": "Drinks",
+      "icon": "../../assets/images/drinks.jpg",
+      "group": "Desserts & Beverages",
+      "submenu": [
+        {
+          "item": "Drinks from market"
+        }
+      ]
+    },
+    {
+      "name": "Ice Creams",
+      "icon": "../../assets/images/ice_cream.jpg",
+      "group": "Desserts & Beverages",
+      "submenu": [
+        {
+          "item": "Glaces Häagen-Dazs or Ben & Jerry"
+        }
+      ]
+    }
+  ]
+}

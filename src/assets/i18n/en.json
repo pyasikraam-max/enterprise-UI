@@ -1,0 +1,30 @@
+{
+    "landingPage": {
+        "shopName": "Fine Dining Restaurant",
+        "email-mob-title": "Email/Mobile",
+        "pass-title": "Password",
+        "sign-in": "Sign In",
+        "sign-up": "Sign Up",
+        "forgot-password": "Forgot Password",
+        "home": "Home",
+        "products": "Our Products",
+        "recipes": "Recipes", 
+        "story": "Our Story",
+        "contact": "Contact",
+        "signin": "Sign In"
+    },
+    "error": {
+        "pass-strength": "Password must be at least 6 characters long",
+        "invalid-email-format": "The email format provided is invalid",
+        "unauthorized": "You are not authorized to access this resource.",
+        "forbidden": "Access to this resource is forbidden."
+    },
+    "menu": {
+        "our_menu": "Our Products",
+        "products": "Products",
+        "recipes": "Recipes",
+        "ourStory": "Our Story",
+        "contact": "Contact",
+        "signIn": "Sign In"
+    }
+}

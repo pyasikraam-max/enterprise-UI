@@ -1,0 +1,23 @@
+.center-alignment{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.contact-card {
+  width: 100%;
+  margin: 0 auto;
+  padding: 20px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #f6f7fb, #e5e7eb, #f3f4f6);
+  background-size: 400% 400%;
+  animation: subtleGradient 20s ease infinite;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  text-align: center;
+}
+
+@keyframes subtleGradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}

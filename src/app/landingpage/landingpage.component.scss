@@ -1,0 +1,67 @@
+// SCREEN SIZE BASED MEDIA QUERIES
+
+// xs screens
+@media (max-width: 575px) {
+    .height-adjust {
+        height: 100%;
+    }
+    .height-scroll{
+        height: calc(100% - 100px);
+        overflow-y:auto;
+    }
+}
+
+// sm screens
+@media (min-width: 576px) {
+    .height-adjust {
+        height: 100%;
+    }
+    .height-scroll{
+        height: calc(100% - 100px);
+        overflow-y:auto;
+    }
+}
+
+// md screens
+@media (min-width: 768px) {
+    .height-adjust {
+        height: 100%;
+    }
+    .height-scroll{
+        height: calc(100% - 100px);
+        overflow-y:auto;
+    }
+}
+
+// lg screens
+@media (min-width: 992px) {
+    .height-adjust {
+        height: 100%;
+    }
+    .height-scroll{
+        height: calc(100% - 100px);
+        overflow-y:auto;
+    }
+}
+
+// xl screens
+@media (min-width: 1200px) {
+    .height-adjust {
+        height: 100%;
+    }
+    .height-scroll{
+        height: calc(100% - 100px);
+        overflow-y:auto;
+    }
+}
+
+// xxl screens
+@media (min-width: 1400px) {
+    .height-adjust {
+        height: 100%;
+    }
+    .height-scroll{
+        height: calc(100% - 100px);
+        overflow-y:auto;
+    }
+}

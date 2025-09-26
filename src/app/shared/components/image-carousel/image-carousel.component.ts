@@ -1,10 +1,9 @@
 import { CommonModule } from '@angular/common';
 import { Component, CUSTOM_ELEMENTS_SCHEMA, Input, OnInit, OnDestroy } from '@angular/core';
-import { register } from 'swiper/element/bundle';
+import 'swiper/element/bundle';
 import { CarouselSlide } from '../../models/types';
 
 // Register Swiper web components
-register();
 
 /**
  * Reusable image carousel component using Swiper.js

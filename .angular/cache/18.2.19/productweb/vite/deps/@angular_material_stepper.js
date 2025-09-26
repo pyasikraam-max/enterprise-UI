@@ -5,9 +5,6 @@ import {
 import "./chunk-7DYVNFJ5.js";
 import "./chunk-W3VIGAV2.js";
 import {
-  ControlContainer
-} from "./chunk-SD4HCVJE.js";
-import {
   CdkPortalOutlet,
   PortalModule,
   TemplatePortal
@@ -22,6 +19,9 @@ import {
   transition,
   trigger
 } from "./chunk-JIVBBYBY.js";
+import {
+  ControlContainer
+} from "./chunk-SD4HCVJE.js";
 import {
   BidiModule,
   Directionality,

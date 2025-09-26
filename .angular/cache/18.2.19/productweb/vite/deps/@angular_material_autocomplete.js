@@ -4,9 +4,6 @@ import {
 } from "./chunk-TQ4CURWK.js";
 import "./chunk-DLFJQF7Q.js";
 import {
-  NG_VALUE_ACCESSOR
-} from "./chunk-SD4HCVJE.js";
-import {
   Overlay,
   OverlayConfig,
   OverlayModule
@@ -26,6 +23,9 @@ import {
   transition,
   trigger
 } from "./chunk-JIVBBYBY.js";
+import {
+  NG_VALUE_ACCESSOR
+} from "./chunk-SD4HCVJE.js";
 import "./chunk-AV2G56W7.js";
 import {
   ActiveDescendantKeyManager,

@@ -5,6 +5,7 @@
     padding-left: 15px;
     padding-right: 15px;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
     width: 100%;
@@ -33,3 +34,70 @@
     height: calc(100% - 100px);
     overflow-y: auto;
 }
+
+/* your-component.component.css */
+@keyframes slideFromLeft {
+  0% {
+    transform: translateX(-100px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideFromRight {
+  0% {
+    transform: translateX(100px); /* start from right */
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.slide-animation-left {
+    opacity: 0;
+  animation: slideFromLeft 3s ease forwards;
+}
+
+.slide-animation-right {
+    opacity: 0;
+  animation: slideFromRight 3s ease forwards;
+}
+
+
+
+.food-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+  margin: 10px 0;
+  height: 100%;
+}
+
+.food-card:hover {
+  transform: translateY(-10px) scale(1.05);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+.common{
+    padding:2px;
+}
+
+mat-card-title {
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+mat-card-subtitle {
+  color: #ff5722;
+  font-weight: 500;
+}
+
+mat-card-content p {
+  font-size: 0.95rem;
+  color: #555;
+}
+

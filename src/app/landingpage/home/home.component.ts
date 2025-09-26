@@ -4,6 +4,7 @@ import { CommonModule } from '@angular/common';
 import { ImageCarouselComponent } from '../../shared/components/image-carousel/image-carousel.component';
 import { ConfigService } from '../../shared/services/config.service';
 import { FoodProduct, CarouselSlide } from '../../shared/models/types';
+import { MATERIAL_IMPORTS } from '../../shared/files/material.component';
 
 /**
  * Component for the home page section of the landing page.
@@ -13,31 +14,36 @@ import { FoodProduct, CarouselSlide } from '../../shared/models/types';
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [TranslateModule, CommonModule, ImageCarouselComponent],
+  imports: [TranslateModule, CommonModule, ImageCarouselComponent, MATERIAL_IMPORTS],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'
 })
 export class HomeComponent implements OnInit {
-  /**
-   * The name of the shop to be displayed on the home page
-   */
   shopName: string = '';
-  
-  /**
-   * Featured products to display on the home page
-   */
   featuredProducts: FoodProduct[] = [];
-  
-  /**
-   * Carousel slides for the image carousel
-   */
   carouselSlides: CarouselSlide[] = [];
+foods = [
+  {
+    name: 'Classic Burger',
+    category: 'Fast Food',
+    description: 'Juicy grilled burger with fresh lettuce, tomato, and cheese.',
+    image: 'assets/images/burgers.png'
+  },
+  {
+    name: 'Tandoori Naan',
+    category: 'Indian',
+    description: 'Soft and fluffy naan baked in a traditional tandoor, perfect with curries.',
+    image: 'assets/images/naans.png'
+  },
+  {
+    name: 'Sandwich Delight',
+    category: 'Snack',
+    description: 'Fresh sandwich with crisp vegetables and a savory filling.',
+    image: 'assets/images/sandwhich.png'
+  }
+];
 
-  /**
-   * Creates an instance of the HomeComponent
-   * 
-   * @param config - The configuration service to get shop details
-   */
+
   constructor(private config: ConfigService) {}
   
   /**

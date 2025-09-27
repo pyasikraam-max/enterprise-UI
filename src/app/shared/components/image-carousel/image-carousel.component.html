@@ -4,7 +4,10 @@
     [space-between]="10"
     [autoplay]="autoplay ? { delay: autoplayDelay, disableOnInteraction: false } : false"
     [navigation]="showNavigation"
+    [loop]="loop"
     [pagination]="showPagination ? { clickable: true } : false"
+    (mouseenter)="pauseAutoplay()"
+    (mouseleave)="resumeAutoplay()"
     class="image-carousel">
     
     <swiper-slide *ngFor="let slide of slides; trackBy: trackBySlide" 

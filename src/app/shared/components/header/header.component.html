@@ -1,75 +1,78 @@
-<div class="container-fluid" [ngStyle]="{'background': '#F7F0E5', 'height': '100px'}">
-    <div class="row h-100">
-        <div class="col-7 col-lg-4 p-0 text-end text-lg-start">
-            <img src="../../../../assets/icons/logo-square-transparent.png" alt="Logo" class="header-logo">
-        </div>
-        <div class="d-none d-lg-flex col-lg-8 align-items-center justify-content-end">
+<div class="container-fluid header-container" [ngStyle]="{'height': '100px'}">
+  <div class="row h-100 align-items-center">
 
-            @for (item of headerMenus; track $index) {
-            @if (item.label != 'language') {
-            <div class="header-menu-adjust cursor-pointer" (click)="redirection(item)">
-                {{item.label | translate }}
-            </div>
-            }
-            @else {
-            <!-- Language change -->
-            <div #langMenu class="position-relative d-inline-block pe-4">
-                <mat-icon class="float-end cursor-style" (click)="redirection(item)">{{item.icon}}</mat-icon>
-                @if (showLang) {
-                <div class="header-dropdown-position">
-                    <mat-form-field appearance="outline" class="w-100 m-0">
-                        <mat-label>Language</mat-label>
-                        <mat-select (selectionChange)="switchLang($event.value); showLang = false" [value]="currentLang"
-                            (closed)="showLang = false">
-                            <mat-option *ngFor="let lang of languageOptions" [value]="lang.code">
-                                {{ lang.label }}
-                            </mat-option>
-                        </mat-select>
-                    </mat-form-field>
-                </div>
-                }
-            </div>
-            }
-            }
-
-        </div>
-        <div class="d-flex d-lg-none col-5 align-items-center justify-content-end">
-            @if (!showBurgerMenu) {
-            <mat-icon class="burger-icon" (click)="showBurgerMenu = !showBurgerMenu">menu</mat-icon>
-            }
-            @else {
-            <mat-icon class="burger-icon" (click)="showBurgerMenu = !showBurgerMenu">close</mat-icon>
-            }
-            @if (showBurgerMenu) {
-            <div class="burger-dropdown-container">
-                @for (item of headerMenus; track $index) {
-                <ng-container *ngIf="item.label !== 'language'; else langMenu">
-                    <div class="header-menu-adjust-device-screens cursor-pointer text-center"
-                        (click)="redirection(item)">
-                        {{ item.label | translate }}
-                    </div>
-                </ng-container>
-                <ng-template #langMenu>
-                    <div #langMenu class="position-relative d-block text-center">
-                        <mat-icon class="cursor-style" (click)="redirection(item)">{{ item.icon }}</mat-icon>
-                        @if(showLangDevice) {
-                        <div class="header-dropdown-position-device">
-                            <mat-form-field appearance="outline" class="w-100 m-0">
-                                <mat-label>Language</mat-label>
-                                <mat-select (selectionChange)="switchLang($event.value); showLangDevice = false"
-                                    [value]="currentLang" (closed)="showLangDevice = false">
-                                    <mat-option *ngFor="let lang of languageOptions" [value]="lang.code">
-                                        {{ lang.label }}
-                                    </mat-option>
-                                </mat-select>
-                            </mat-form-field>
-                        </div>
-                        }
-                    </div>
-                </ng-template>
-                }
-            </div>
-            }
-        </div>
+    <!-- Logo -->
+    <div class="col-7 col-lg-4 p-0 text-end text-lg-start">
+      <img src="../../../../assets/icons/logo-square-transparent.png" alt="Logo" class="header-logo">
     </div>
+
+    <!-- Desktop Menu -->
+    <div class="d-none d-lg-flex col-lg-8 align-items-center justify-content-end">
+      @for (item of headerMenus; track $index) {
+      @if (item.label != 'language') {
+      <div class="header-menu-item cursor-pointer" (click)="redirection(item)">
+        {{item.label | translate }}
+        <span class="hover-underline"></span>
+      </div>
+      }
+      @else {
+      <div #langMenu class="position-relative d-inline-block">
+        <mat-icon class="lang-icon cursor-pointer" (click)="redirection(item)">{{item.icon}}</mat-icon>
+        @if (showLang) {
+        <div class="header-dropdown-position glass-dropdown">
+          <mat-form-field appearance="outline" class="w-100 m-0">
+            <mat-label>Language</mat-label>
+            <mat-select (selectionChange)="switchLang($event.value); showLang = false" [value]="currentLang"
+                (closed)="showLang = false">
+              <mat-option *ngFor="let lang of languageOptions" [value]="lang.code">
+                {{ lang.label }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+        }
+      </div>
+      }
+      }
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="d-flex d-lg-none col-5 align-items-center justify-content-end">
+      <mat-icon class="burger-icon cursor-pointer" (click)="showBurgerMenu = !showBurgerMenu">
+        {{ showBurgerMenu ? 'close' : 'menu' }}
+      </mat-icon>
+
+      @if (showBurgerMenu){
+      <div class="burger-backdrop" (click)="showBurgerMenu = false"></div>
+      <div class="burger-dropdown-container">
+
+        <!-- Mobile Menu Logo -->
+        <img src="../../../../assets/icons/logo-square-transparent.png" alt="Logo" class="menu-logo">
+
+        <!-- Menu Items -->
+        @for (item of headerMenus; track $index) {
+        <ng-container *ngIf="item.label !== 'language'; else langMenu">
+          <div class="header-menu-item-mobile cursor-pointer" (click)="redirection(item)">
+            {{ item.label | translate }}
+          </div>
+        </ng-container>
+        <ng-template #langMenu>
+          <div class="header-dropdown-position-device glass-dropdown">
+            <mat-form-field appearance="outline" class="w-100 m-0">
+              <mat-label>Language</mat-label>
+              <mat-select (selectionChange)="switchLang($event.value); showLangDevice = false"
+                          [value]="currentLang" (closed)="showLangDevice = false">
+                <mat-option *ngFor="let lang of languageOptions" [value]="lang.code">
+                  {{ lang.label }}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+        </ng-template>
+        }
+      </div>
+      }
+    </div>
+
+  </div>
 </div>

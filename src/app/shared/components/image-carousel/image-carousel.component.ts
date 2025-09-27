@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, CUSTOM_ELEMENTS_SCHEMA, Input, OnInit, OnDestroy } from '@angular/core';
+import { Component, CUSTOM_ELEMENTS_SCHEMA, Input, OnInit, OnDestroy, Renderer2, ElementRef, ViewChild } from '@angular/core';
 import { CarouselSlide } from '../../models/types';
 import { register } from 'swiper/element/bundle';
 
@@ -20,72 +20,44 @@ register();
     styleUrl: './image-carousel.component.scss'
 })
 export class ImageCarouselComponent implements OnInit, OnDestroy {
-  /**
-   * Array of slide data to display in the carousel
-   */
-  @Input() slides: CarouselSlide[] = [];
-  
-  /**
-   * Whether to enable automatic sliding
-   */
-  @Input() autoplay: boolean = true;
-  
-  /**
-   * Delay between automatic slides in milliseconds
-   */
-  @Input() autoplayDelay: number = 3000;
-  
-  /**
-   * Whether to show navigation arrows
-   */
-  @Input() showNavigation: boolean = true;
-  
-  /**
-   * Whether to show pagination dots
-   */
-  @Input() showPagination: boolean = true;
-  
-  /**
-   * Whether to enable infinite loop
-   */
-  @Input() loop: boolean = true;
-  
-  /**
-   * Default slides if none provided via input
-   */
-  private defaultSlides: CarouselSlide[] = [
-    {
-      imageUrl: 'assets/images/food1.jpg',
-      altText: 'Delicious food item 1',
-      title: 'Featured Dish 1',
-      description: 'A mouth-watering specialty from our kitchen'
-    },
-    {
-      imageUrl: 'assets/images/food2.jpg',
-      altText: 'Delicious food item 2',
-      title: 'Featured Dish 2', 
-      description: 'Fresh ingredients prepared with love'
-    },
-    {
-      imageUrl: 'assets/images/food3.jpg',
-      altText: 'Delicious food item 3',
-      title: 'Featured Dish 3',
-      description: 'A culinary masterpiece for your enjoyment'
-    }
-  ];
 
-  /**
-   * Component initialization lifecycle hook
-   */
-  ngOnInit(): void {
-    // Use default slides if none provided
-    if (this.slides.length === 0) {
-      this.slides = this.defaultSlides;
-    }
-    
-    // Validate slide data
+  @Input() slides: CarouselSlide[] = [];
+  @Input() autoplay: boolean = true;
+  @Input() autoplayDelay: number = 3000;
+  @Input() showNavigation: boolean = true;
+  @Input() showPagination: boolean = true;
+  @Input() loop: boolean = false;
+  @ViewChild('swiper', { static: false }) swiperRef!: ElementRef;
+
+  constructor(private renderer: Renderer2){}
+  ngOnInit(): void {   
     this.validateSlides();
   }
+
+  ngAfterViewInit(): void {
+    if (!this.autoplay) return;
+
+    const swiperEl: any = this.swiperRef?.nativeElement;
+
+    // Wait until swiper instance is ready
+    const checkSwiper = setInterval(() => {
+      if (swiperEl?.swiper) {
+        swiperEl.swiper.autoplay.start();
+        clearInterval(checkSwiper);
+      }
+    }, 100);
+  }
+
+  pauseAutoplay() {
+    const swiperEl: any = this.swiperRef?.nativeElement;
+    swiperEl?.swiper?.autoplay.stop();
+  }
+
+  resumeAutoplay() {
+    const swiperEl: any = this.swiperRef?.nativeElement;
+    swiperEl?.swiper?.autoplay.start();
+  }
+
   
   /**
    * Component cleanup lifecycle hook

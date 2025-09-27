@@ -1,5 +1,5 @@
 .header-container {
-  background: linear-gradient(135deg, #F7F0E5, #EDE2D1); // soft elegant gradient
+  background: linear-gradient(135deg, #eadcdf, #db9fa5);
   box-shadow: 0 4px 12px rgba(0,0,0,0.08);
   padding: 0 25px;
   font-family: 'Poppins', sans-serif;
@@ -19,12 +19,12 @@
   /* Desktop Menu */
   .header-menu-item {
     margin-left: 30px;
-    font-weight: 500;
-    font-size: 16px;
-    color: #5c4d3d;
+    color: #a92054;
     position: relative;
     padding: 5px 0;
-    transition: all 0.3s ease;
+    font-size: 18px;
+    font-weight: 600;
+    font-style: oblique;
 
     .hover-underline {
       position: absolute;
@@ -32,13 +32,13 @@
       left: 0;
       width: 0;
       height: 2px;
-      background: #b9885e;
+      background: #f23a80;
       border-radius: 2px;
       transition: width 0.3s ease;
     }
 
     &:hover {
-      color: #b9885e;
+      color: #f23a80;
       cursor: pointer;
 
       .hover-underline {
@@ -69,28 +69,6 @@
     padding: 10px;
     min-width: 180px;
   }
-
-.header-center-animation {
-  background-color: #b9885e;
-  color:rgb(238, 64, 64);
-  padding:10px;
-  top: 50%;
-  left: 23%;
-  transform: translate(-50%, -50%);
-  pointer-events: none; // so it doesn't block menu clicks
-
-  .chicken-icon {
-    width: 50px;
-    height: auto;
-    animation: fadeChicken 2s infinite ease-in-out;
-  }
-}
-
-@keyframes fadeChicken {
-  0%, 100% { opacity: 0; transform: scale(0.9); }
-  50% { opacity: 1; transform: scale(1); }
-}
-
 
   /* Mobile Menu */
   .burger-backdrop {

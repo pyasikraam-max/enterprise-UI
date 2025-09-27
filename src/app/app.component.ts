@@ -10,6 +10,7 @@ import { NgHttpLoaderComponent } from 'ng-http-loader';
  */
 @Component({
     selector: 'app-root',
+    standalone:true,
     imports: [RouterOutlet, NgHttpLoaderComponent, CommonModule],
     templateUrl: './app.component.html',
     styleUrl: './app.component.scss'

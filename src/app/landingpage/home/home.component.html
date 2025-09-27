@@ -1,13 +1,48 @@
-<div class="container-fluid height-scroll">
-    <div class="row height-adjust">
+<div class="container-fluid height-scroll p-2" #scrollContainer>
+    <div class="row">
         <div class="col-12">
-            <div class="row h-100 overflow-y-auto d-flex justify-content-center align-content-center">
+            <div class="row">
                 <div class="col-12">
                     <app-image-carousel [slides]="carouselSlides"></app-image-carousel>
                 </div>
-                <div class="col-12 col-md-6 col-lg-4 p-3 common" *ngFor="let food of foods; let i = index">
-                    <mat-card class="food-card slide-animation-left" [style.animation-delay]="i * 0.3 + 's'">
-                        <img mat-card-image [src]="food.image" alt="{{food.name}}" style="height: 310px;">
+
+                <div class="col-12 pt-4">
+                    <div class="row g-4 text-center">
+                        <!-- About Section 1 -->
+                        <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-duration="1000">
+                            <div class="about-box about-box-orange p-4 rounded shadow">
+                                <h4 class="mb-2">Expert Chefs</h4>
+                                <p class="about-text">Our chefs craft each dish with passion and precision, ensuring
+                                    every bite is unforgettable.</p>
+                            </div>
+                        </div>
+
+                        <!-- About Section 2 -->
+                        <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-duration="1000"
+                            data-aos-delay="200">
+                            <div class="about-box about-box-green p-4 rounded shadow">
+                                <h4 class="mb-2">Fresh Ingredients</h4>
+                                <p class="about-text">We source only the freshest ingredients to bring out the true
+                                    flavors in every dish.</p>
+                            </div>
+                        </div>
+
+                        <!-- About Section 3 -->
+                        <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-duration="1000"
+                            data-aos-delay="400">
+                            <div class="about-box about-box-blue p-4 rounded shadow">
+                                <h4 class="mb-2">Cozy Ambience</h4>
+                                <p class="about-text">Enjoy a welcoming atmosphere that makes every meal a memorable
+                                    dining experience.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-4 p-3 common" *ngFor="let food of foods; let i = index" data-aos="fade-left"
+                    data-aos-duration="1000" [attr.data-aos-delay]="i * 600">
+                    <mat-card class="food-card height-100">
+                        <img mat-card-image [src]="food.image" alt="{{food.name}}" class="food-image">
                         <mat-card-header>
                             <mat-card-title>{{ food.name }}</mat-card-title>
                             <mat-card-subtitle>{{ food.category }}</mat-card-subtitle>
@@ -20,20 +55,18 @@
                         </mat-card-actions>
                     </mat-card>
                 </div>
-                <div class="col-12 pt-2 position-relative slide-animation-right" [style.animation-delay]="foods.length * 0.3 + 's'">
-                    <div class="france-banner-text"
-                        style="background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.4) 50%, transparent 100%);">
-                        <p style="text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);text-align: center;font-weight: 300;">Menu
-                        </p>
-                        <p style="text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);text-align: center;font-size: 55px;">
-                            our restaurant classics
-                        </p>
-                        <p style="text-align: center;font-weight: 300;font-size: 21px;">Fresh flavors, crafted with
-                            care, bringing together the finest ingredients and culinary passion.
+
+                <div class="col-12 pt-2 position-relative" data-aos="fade-left" [attr.data-aos-delay]="5000">
+                    <div class="france-banner-text">
+                        <p class="banner-subtitle">Menu</p>
+                        <p class="banner-title">our restaurant classics</p>
+                        <p class="banner-description">
+                            Fresh flavors, crafted with care, bringing together the finest ingredients and culinary
+                            passion.
                             Step into your new destination for unforgettable dining experiences, where every meal is a
-                            celebration.</p>
-                        <button style="background: white;border-radius: 10px;width: 214px;height: auto;font-size: 17px;margin-top: 20px;"
-                            mat-icon-button aria-label="Example icon button with a home icon">
+                            celebration.
+                        </p>
+                        <button class="banner-btn" mat-icon-button aria-label="Example icon button with a home icon">
                             VIEW OUR MENUS
                         </button>
                     </div>

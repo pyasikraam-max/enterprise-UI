@@ -1,10 +1,3 @@
-/**
- * Angular Material UI Components Import Configuration
- * 
- * This file centralizes all Angular Material module imports to ensure
- * consistent usage across the application and easier maintenance.
- * Only import modules that are actually used in the application.
- */
 
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { MatBadgeModule } from '@angular/material/badge';
@@ -43,20 +36,6 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatTreeModule } from '@angular/material/tree';
 
-/**
- * Array of commonly used Angular Material modules.
- * Import this array in components that need Material UI components.
- * 
- * Usage:
- * ```typescript
- * import { MATERIAL_IMPORTS } from './path/to/material.component';
- * 
- * @Component({
- *   imports: [MATERIAL_IMPORTS],
- *   // ...
- * })
- * ```
- */
 export const MATERIAL_IMPORTS = [
   MatAutocompleteModule,
   MatBadgeModule,

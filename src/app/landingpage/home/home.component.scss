@@ -1,89 +1,121 @@
-.france-banner-text {
-    position: absolute;
-    left: 0;
-    right: 0;
-    padding-left: 15px;
-    padding-right: 15px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    height: 700px;
-    color: var(--white);
-    font-size: 28px;
-    font-weight: bold;
-    z-index: 1;
-    line-height: 1.3;
-}
-
-.france-banner-img {
-    width: 100%;
-    object-fit: cover;
-    object-position: center;
-    height: 700px;
-    filter: contrast(0.7);
-    background-size: cover;
-}
-
 .height-adjust {
-    height: 100%;
+  height: 100%;
 }
 
 .height-scroll {
-    height: calc(100% - 100px);
-    overflow-y: auto;
+  height: calc(100% - 100px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  will-change: transform;
+  scroll-behavior: smooth;
+
 }
 
-/* your-component.component.css */
-@keyframes slideFromLeft {
-  0% {
-    transform: translateX(-100px);
-    opacity: 0;
-  }
-  100% {
-    transform: translateX(0);
-    opacity: 1;
-  }
-}
-
-@keyframes slideFromRight {
-  0% {
-    transform: translateX(100px); /* start from right */
-    opacity: 0;
-  }
-  100% {
-    transform: translateX(0);
-    opacity: 1;
+// About Boxes
+.about-box {
+  h4 {
+    margin-bottom: 0.5rem;
   }
 }
 
-.slide-animation-left {
-    opacity: 0;
-  animation: slideFromLeft 3s ease forwards;
+.about-box-orange {
+  background: #ffe5b4;
+  border-left: 5px solid #ff7f50;
 }
 
-.slide-animation-right {
-    opacity: 0;
-  animation: slideFromRight 3s ease forwards;
+.about-box-green {
+  background: #d4edda;
+  border-left: 5px solid #28a745;
 }
 
+.about-box-blue {
+  background: #cce5ff;
+  border-left: 5px solid #007bff;
+}
 
+.about-text {
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+// Banner Text
+.france-banner-text {
+  position: absolute;
+  left: 0;
+  right: 0;
+  padding-left: 15px;
+  padding-right: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 700px;
+  color: var(--white);
+  font-size: 28px;
+  font-weight: bold;
+  z-index: 1;
+  line-height: 1.3;
+
+  .banner-subtitle {
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+    text-align: center;
+    font-weight: 300;
+  }
+
+  .banner-title {
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+    text-align: center;
+    font-size: 55px;
+  }
+
+  .banner-description {
+    text-align: center;
+    font-weight: 300;
+    font-size: 21px;
+  }
+
+  .banner-btn {
+    background: white;
+    border-radius: 10px;
+    width: 214px;
+    height: auto;
+    font-size: 17px;
+  }
+}
+
+// Banner Image
+.france-banner-img {
+  width: 100%;
+  object-fit: cover;
+  object-position: center;
+  height: 700px;
+  filter: contrast(0.7);
+  background-size: cover;
+}
+
+// Food Cards
+.height-100 {
+  height: 100%;
+}
+
+.food-image {
+  height: 310px;
+}
 
 .food-card {
   transition: transform 0.3s ease, box-shadow 0.3s ease;
   cursor: pointer;
   margin: 10px 0;
-  height: 100%;
+
+  &:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+  }
 }
 
-.food-card:hover {
-  transform: translateY(-10px) scale(1.05);
-  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
-}
-
-.common{
-    padding:2px;
+.common {
+  padding: 2px;
 }
 
 mat-card-title {
@@ -101,3 +133,16 @@ mat-card-content p {
   color: #555;
 }
 
+// AOS Animations
+// [data-aos="custom-flip-left"] {
+//   transform: translateX(-100px) rotateY(90deg);
+//   opacity: 0;
+//   transition: transform 1s ease, opacity 1s ease; // set default transition
+
+//   &.aos-animate {
+//     transform: translateX(0) rotateY(0deg);
+//     opacity: 1;
+//     // You can override transition here if needed
+//     will-change: transform, opacity;
+//   }
+// }

@@ -3,9 +3,9 @@ import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 import { AuthHeaderComponent } from '../../components/auth-header/auth-header.component';
-import { MATERIAL_IMPORTS } from '../../files/material.component';
 import { emailValidator, passwordStrengthValidator } from '../../files/validators-auth.component';
 import { AuthCredentials } from '../../models/types';
+import { MATERIAL_IMPORTS } from '../../files/material.component';
 
 /**
  * Component for user sign-in functionality.
@@ -13,7 +13,8 @@ import { AuthCredentials } from '../../models/types';
  */
 @Component({
     selector: 'app-signin',
-    imports: [ReactiveFormsModule, CommonModule, AuthHeaderComponent, TranslateModule, MATERIAL_IMPORTS],
+    standalone:true,
+    imports: [ReactiveFormsModule, CommonModule, AuthHeaderComponent, TranslateModule, ...MATERIAL_IMPORTS],
     templateUrl: './signin.component.html',
     styleUrl: './signin.component.scss'
 })

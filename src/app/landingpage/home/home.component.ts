@@ -1,10 +1,11 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, ElementRef, HostListener, OnInit, QueryList, Renderer2, ViewChild, ViewChildren } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { CommonModule } from '@angular/common';
 import { ImageCarouselComponent } from '../../shared/components/image-carousel/image-carousel.component';
 import { ConfigService } from '../../shared/services/config.service';
 import { FoodProduct, CarouselSlide } from '../../shared/models/types';
 import { MATERIAL_IMPORTS } from '../../shared/files/material.component';
+import * as AOS from 'aos';
 
 /**
  * Component for the home page section of the landing page.
@@ -12,72 +13,79 @@ import { MATERIAL_IMPORTS } from '../../shared/files/material.component';
  * an image carousel and shop information.
  */
 @Component({
-    selector: 'app-home',
-    standalone:true,
-    imports: [TranslateModule, CommonModule, ImageCarouselComponent, MATERIAL_IMPORTS],
-    templateUrl: './home.component.html',
-    styleUrl: './home.component.scss'
+  selector: 'app-home',
+  standalone: true,
+  imports: [TranslateModule, CommonModule, ImageCarouselComponent, ...MATERIAL_IMPORTS],
+  templateUrl: './home.component.html',
+  styleUrl: './home.component.scss'
 })
 export class HomeComponent implements OnInit {
   shopName: string = '';
   featuredProducts: FoodProduct[] = [];
   carouselSlides: CarouselSlide[] = [];
-foods = [
-  {
-    name: 'Classic Burger',
-    category: 'Fast Food',
-    description: 'Juicy grilled burger with fresh lettuce, tomato, and cheese.',
-    image: 'assets/images/burgers.png'
-  },
-  {
-    name: 'Tandoori Naan',
-    category: 'Indian',
-    description: 'Soft and fluffy naan baked in a traditional tandoor, perfect with curries.',
-    image: 'assets/images/naans.png'
-  },
-  {
-    name: 'Sandwich Delight',
-    category: 'Snack',
-    description: 'Fresh sandwich with crisp vegetables and a savory filling.',
-    image: 'assets/images/sandwhich.png'
-  }
-];
+  @ViewChild('scrollContainer') scrollContainer!: ElementRef;
+  foods = [
+    {
+      name: 'Classic Burger',
+      category: 'Fast Food',
+      description: 'Juicy grilled burger with fresh lettuce, tomato, and cheese.',
+      image: 'assets/images/burgers.png'
+    },
+    {
+      name: 'Tandoori Naan',
+      category: 'Indian',
+      description: 'Soft and fluffy naan baked in a traditional tandoor, perfect with curries.',
+      image: 'assets/images/naans.png'
+    },
+    {
+      name: 'Sandwich Delight',
+      category: 'Snack',
+      description: 'Fresh sandwich with crisp vegetables and a savory filling.',
+      image: 'assets/images/sandwhich.png'
+    }
+  ];
 
 
-  constructor(private config: ConfigService) {}
-  
-  /**
-   * Lifecycle hook that is called after component initialization
-   */
+  constructor(private config: ConfigService, private renderer: Renderer2) { }
+
   ngOnInit(): void {
     this.shopName = this.config.get<string>('shopName');
     this.initializeCarouselSlides();
-    // In a real application, we would fetch the featured products from a service
   }
-  
-  /**
-   * Initialize carousel slides with featured images
-   */
+
+  ngAfterViewInit() {
+    AOS.init({
+      duration: 800,
+      easing: 'ease-in-out',
+      once: true
+    });
+
+    this.renderer.listen(this.scrollContainer.nativeElement, 'scroll', () => {
+      AOS.refresh();
+    });
+  }
+
   private initializeCarouselSlides(): void {
     this.carouselSlides = [
       {
-        imageUrl: 'assets/images/second.png',
-        altText: 'Delicious appetizer platter',
-        title: 'Paints to brighten',
-        description: 'We are the dealers of Delux paints and provide painting masterclass'
+        imageUrl: 'assets/images/burgers-slide.png',
+        altText: 'Delicious burgers',
+        title: 'Burgers that tantalize your taste buds',
+        description: 'We provide burgers that will make you explode with taste'
       },
       {
-        imageUrl: 'assets/images/full.png',
-        altText: 'Fresh main course dish',
-        title: 'Fans and what more',
-        description: 'We provide various electricals appliances for you'
+        imageUrl: 'assets/images/sandwhich-slide.png',
+        altText: 'Fresh sandwiches and wraps',
+        title: 'Wraps and sandwiches made fresh',
+        description: 'Enjoy a variety of fresh sandwiches and wraps crafted for your cravings'
       },
       {
-        imageUrl: 'assets/images/electrical.jpg',
-        altText: 'Decadent dessert presentation',
-        title: 'choose one of many appliances',
-        description: 'Get all your electrical appliances needs in our shop'
+        imageUrl: 'assets/images/naans-slide.png',
+        altText: 'Soft and delicious naans',
+        title: 'Naans baked to perfection',
+        description: 'Savor our soft, fresh naans that pair perfectly with any dish'
       }
     ];
+
   }
 }

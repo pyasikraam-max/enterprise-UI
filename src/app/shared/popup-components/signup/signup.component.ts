@@ -3,9 +3,9 @@ import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 import { AuthHeaderComponent } from '../../components/auth-header/auth-header.component';
-import { MATERIAL_IMPORTS } from '../../files/material.component';
 import { emailValidator, passwordStrengthValidator } from '../../files/validators-auth.component';
 import { User } from '../../models/types';
+import { MATERIAL_IMPORTS } from '../../files/material.component';
 
 /**
  * Interface for sign-up form data
@@ -24,7 +24,8 @@ export interface SignUpFormData {
  */
 @Component({
     selector: 'app-signup',
-    imports: [ReactiveFormsModule, CommonModule, AuthHeaderComponent, TranslateModule, MATERIAL_IMPORTS],
+    standalone:true,
+    imports: [ReactiveFormsModule, CommonModule, AuthHeaderComponent, TranslateModule, ...MATERIAL_IMPORTS],
     templateUrl: './signup.component.html',
     styleUrl: './signup.component.scss'
 })

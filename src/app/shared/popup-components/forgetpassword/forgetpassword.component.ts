@@ -3,8 +3,8 @@ import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 import { AuthHeaderComponent } from '../../components/auth-header/auth-header.component';
-import { MATERIAL_IMPORTS } from '../../files/material.component';
 import { emailValidator } from '../../files/validators-auth.component';
+import { MATERIAL_IMPORTS } from '../../files/material.component';
 
 /**
  * Component for password reset functionality.
@@ -12,7 +12,8 @@ import { emailValidator } from '../../files/validators-auth.component';
  */
 @Component({
     selector: 'app-forgetpassword',
-    imports: [ReactiveFormsModule, CommonModule, AuthHeaderComponent, TranslateModule, MATERIAL_IMPORTS],
+    standalone:true,
+    imports: [ReactiveFormsModule, CommonModule, AuthHeaderComponent, TranslateModule, ...MATERIAL_IMPORTS],
     templateUrl: './forgetpassword.component.html',
     styleUrl: './forgetpassword.component.scss'
 })

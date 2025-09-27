@@ -4,15 +4,15 @@ import { TranslateModule } from '@ngx-translate/core';
 import { FoodProduct } from '../../shared/models/types';
 import { HttpClient } from '@angular/common/http';
 import _ from 'lodash';
-import { MATERIAL_IMPORTS } from '../../shared/files/material.component';
 import { MenuGroup, SubMenuItem } from './product.model';
 import { ProductService } from '../../shared/services/product.service';
 import { environment } from '../../../environment/environment';
+import { MATERIAL_IMPORTS } from '../../shared/files/material.component';
 
 @Component({
     selector: 'app-products',
     standalone:true,
-    imports: [CommonModule, TranslateModule, MATERIAL_IMPORTS],
+    imports: [CommonModule, TranslateModule, ...MATERIAL_IMPORTS],
     templateUrl: './products.component.html',
     styleUrl: './products.component.scss',
     encapsulation: ViewEncapsulation.None

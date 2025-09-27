@@ -1,10 +1,18 @@
-import { ChangeDetectorRef, Component, ElementRef, HostListener, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, ElementRef, HostListener, inject, ViewChild } from '@angular/core';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { MATERIAL_IMPORTS } from '../../files/material.component';
 import { CommonModule } from '@angular/common';
 import { HeaderMenu } from '../../models/types';
 import { Router } from '@angular/router';
-import { MatDialog } from '@angular/material/dialog';
+import {
+  MAT_DIALOG_DATA,
+  MatDialog,
+  MatDialogActions,
+  MatDialogClose,
+  MatDialogContent,
+  MatDialogRef,
+  MatDialogTitle,
+} from '@angular/material/dialog';
 import { SigninComponent } from '../../popup-components/signin/signin.component';
 import { ConfigService } from '../../services/config.service';
 
@@ -16,7 +24,7 @@ import { ConfigService } from '../../services/config.service';
 @Component({
     selector: 'app-header',
     standalone:true,
-    imports: [CommonModule, MATERIAL_IMPORTS, TranslateModule],
+    imports: [CommonModule, ...MATERIAL_IMPORTS, TranslateModule ],
     templateUrl: './header.component.html',
     styleUrl: './header.component.scss'
 })
@@ -70,12 +78,12 @@ export class HeaderComponent {
    * @param dialog - Material dialog service for popups
    * @param config - Configuration service for loading app settings
    */
+  readonly dialog = inject(MatDialog);
   constructor(
     private translate: TranslateService, 
     private eRef: ElementRef, 
     private router: Router, 
     private cdr: ChangeDetectorRef, 
-    private dialog: MatDialog,
     private config: ConfigService
   ) {
     this.initializeComponent();

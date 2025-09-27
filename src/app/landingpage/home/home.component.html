@@ -6,39 +6,21 @@
                     <app-image-carousel [slides]="carouselSlides"></app-image-carousel>
                 </div>
 
+                <!--About Section Part-->
                 <div class="col-12 pt-4">
-                    <div class="row g-4 text-center">
-                        <!-- About Section 1 -->
-                        <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-duration="1000">
-                            <div class="about-box about-box-orange p-4 rounded shadow">
-                                <h4 class="mb-2">Expert Chefs</h4>
-                                <p class="about-text">Our chefs craft each dish with passion and precision, ensuring
-                                    every bite is unforgettable.</p>
-                            </div>
-                        </div>
-
-                        <!-- About Section 2 -->
-                        <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-duration="1000"
-                            data-aos-delay="200">
-                            <div class="about-box about-box-green p-4 rounded shadow">
-                                <h4 class="mb-2">Fresh Ingredients</h4>
-                                <p class="about-text">We source only the freshest ingredients to bring out the true
-                                    flavors in every dish.</p>
-                            </div>
-                        </div>
-
-                        <!-- About Section 3 -->
-                        <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-duration="1000"
-                            data-aos-delay="400">
-                            <div class="about-box about-box-blue p-4 rounded shadow">
-                                <h4 class="mb-2">Cozy Ambience</h4>
-                                <p class="about-text">Enjoy a welcoming atmosphere that makes every meal a memorable
-                                    dining experience.</p>
+                    <div class="row g-4 text-center justify-content-center">
+                        <div class="col-12 col-md-6 col-lg-4" *ngFor="let section of aboutSections"
+                            [attr.data-aos]="'fade-up'" [attr.data-aos-duration]="'1000'"
+                            [attr.data-aos-delay]="section.delay">
+                            <div class="about-box p-4 rounded shadow" [ngClass]="section.colorClass">
+                                <h4 class="mb-2">{{ section.title }}</h4>
+                                <p class="about-text">{{ section.text }}</p>
                             </div>
                         </div>
                     </div>
                 </div>
 
+                <!--Menu Main Foods Part-->
                 <div class="col-12 col-md-4 p-3 common" *ngFor="let food of foods; let i = index" data-aos="fade-left"
                     data-aos-duration="1000" [attr.data-aos-delay]="i * 600">
                     <mat-card class="food-card height-100">
@@ -56,23 +38,24 @@
                     </mat-card>
                 </div>
 
-                <div class="col-12 pt-2 position-relative" data-aos="fade-left" [attr.data-aos-delay]="5000">
-                    <div class="france-banner-text">
-                        <p class="banner-subtitle">Menu</p>
-                        <p class="banner-title">our restaurant classics</p>
-                        <p class="banner-description">
-                            Fresh flavors, crafted with care, bringing together the finest ingredients and culinary
-                            passion.
-                            Step into your new destination for unforgettable dining experiences, where every meal is a
-                            celebration.
+                <!--Banner Section Part-->
+                <div class="col-12 pt-2 position-relative" data-aos="fade-left"
+                    [attr.data-aos-delay]="bannerContent.aosDelay">
+                    <div class="france-banner-text"
+                        *ngIf="bannerContent.subtitle || bannerContent.title || bannerContent.description|| bannerContent.buttonText || bannerContent.imageUrl">
+                        <p *ngIf="bannerContent.subtitle" class="banner-subtitle">{{ bannerContent.subtitle }}</p>
+                        <p *ngIf="bannerContent.title" class="banner-title">{{ bannerContent.title }}</p>
+                        <p *ngIf="bannerContent.description" class="banner-description">{{ bannerContent.description }}
                         </p>
-                        <button class="banner-btn" mat-icon-button aria-label="Example icon button with a home icon">
-                            VIEW OUR MENUS
+                        <button *ngIf="bannerContent.buttonText" class="banner-btn" mat-icon-button
+                            aria-label="Banner button">
+                            {{ bannerContent.buttonText }}
                         </button>
                     </div>
-                    <img src="assets/images/franceimage.jpg" alt="Landing Page Image"
+                    <img *ngIf="bannerContent.imageUrl" [src]="bannerContent.imageUrl" alt="Landing Page Image"
                         class="img-fluid landingpage-image france-banner-img">
                 </div>
+
             </div>
         </div>
     </div>

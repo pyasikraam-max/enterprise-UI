@@ -1,9 +1,10 @@
 name: Deploy Angular to S3
 
 on:
-  push:
-    branches:
-      - master  # Deploy when pushing to master branch
+  workflow_dispatch:  # Manual trigger
+  schedule:
+    - cron: '30 5 * * *'   # 11:00 IST
+    - cron: '30 12 * * *'  # 18:00 IST
 
 jobs:
   deploy:
@@ -14,21 +15,39 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v3
 
-      # 2️⃣ Setup Node.js
+      # 2️⃣ Exit if not master
+      - name: Check branch
+        run: |
+          echo "Branch: $GITHUB_REF_NAME"
+          if [[ "$GITHUB_REF_NAME" != "master" ]]; then
+            echo "This workflow only runs on master branch. Exiting."
+            exit 0
+          fi
+
+      # 3️⃣ Setup Node.js
       - name: Setup Node
         uses: actions/setup-node@v3
         with:
           node-version: 20
 
-      # 3️⃣ Install dependencies
+      # 4️⃣ Cache npm dependencies
+      - name: Cache npm dependencies
+        uses: actions/cache@v3
+        with:
+          path: ~/.npm
+          key: ${{ runner.os }}-node-${{ hashFiles('package-lock.json') }}
+          restore-keys: |
+            ${{ runner.os }}-node-
+
+      # 5️⃣ Install dependencies
       - name: Install dependencies
         run: npm ci
 
-      # 4️⃣ Build Angular project
+      # 6️⃣ Build Angular project
       - name: Build Angular
         run: npm run build -- --configuration production
 
-      # 5️⃣ Configure AWS credentials
+      # 7️⃣ Configure AWS credentials
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v2
         with:
@@ -36,7 +55,7 @@ jobs:
           aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           aws-region: ${{ secrets.AWS_REGION }}
 
-      # 6️⃣ Sync build output to S3
+      # 8️⃣ Sync build output to S3
       - name: Sync files to S3
         run: |
           aws s3 sync ./dist/productweb/browser s3://${{ secrets.S3_BUCKET_NAME }} --delete

@@ -39,4 +39,4 @@ jobs:
       # 6️⃣ Sync build output to S3
       - name: Sync files to S3
         run: |
-          aws s3 sync ./dist/productweb/browser s3://${{ secrets.S3_BUCKET_NAME }} --delete --acl public-read
+          aws s3 sync ./dist/productweb/browser s3://${{ secrets.S3_BUCKET_NAME }} --delete

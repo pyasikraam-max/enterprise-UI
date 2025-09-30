@@ -30,7 +30,7 @@ jobs:
 
       # 5. Deploy build output to S3
       - name: Deploy to S3
-        uses: aws-actions/s3-sync@v2
+        uses: aws-actions/s3-sync@master
         with:
           bucket: restaurant-france           # 🔹 replace with your bucket name
           region: eu-west-3                  # 🔹 replace with your AWS region

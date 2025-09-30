@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, CUSTOM_ELEMENTS_SCHEMA, Input, OnInit, OnDestroy, Renderer2, ElementRef, ViewChild } from '@angular/core';
 import { CarouselSlide } from '../../models/types';
 import { register } from 'swiper/element/bundle';
+import { environment } from '../../../../environment/environment';
 
 // Register Swiper web components
 register();
@@ -27,6 +28,7 @@ export class ImageCarouselComponent implements OnInit, OnDestroy {
   @Input() showNavigation: boolean = true;
   @Input() showPagination: boolean = true;
   @Input() loop: boolean = false;
+  s3Url = environment.s3Url;
   @ViewChild('swiper', { static: false }) swiperRef!: ElementRef;
 
   constructor(private renderer: Renderer2){}
@@ -71,13 +73,13 @@ export class ImageCarouselComponent implements OnInit, OnDestroy {
    */
   private validateSlides(): void {
     this.slides = this.slides.filter(slide => {
-      if (!slide.imageUrl) {
+      if (!slide.carousalImagePath) {
         console.warn('Carousel slide missing imageUrl, skipping slide');
         return false;
       }
-      if (!slide.altText) {
-        slide.altText = 'Carousel image';
-      }
+      // if (!slide.altText) {
+      //   slide.altText = 'Carousel image';
+      // }
       return true;
     });
     
@@ -91,11 +93,11 @@ export class ImageCarouselComponent implements OnInit, OnDestroy {
    * 
    * @param slide - The clicked slide data
    */
-  onSlideClick(slide: CarouselSlide): void {
-    if (slide.link) {
-      window.open(slide.link, '_blank');
-    }
-  }
+  // onSlideClick(slide: CarouselSlide): void {
+  //   if (slide.link) {
+  //     window.open(slide.link, '_blank');
+  //   }
+  // }
   
   /**
    * Handles image loading errors by providing fallback
@@ -104,7 +106,7 @@ export class ImageCarouselComponent implements OnInit, OnDestroy {
    * @param slide - The slide with the failed image
    */
   onImageError(event: any, slide: CarouselSlide): void {
-    console.warn(`Failed to load image: ${slide.imageUrl}`);
+    console.warn(`Failed to load image: ${slide.carousalImagePath}`);
     // Create a simple colored placeholder
     const canvas = document.createElement('canvas');
     canvas.width = 800;
@@ -136,7 +138,7 @@ export class ImageCarouselComponent implements OnInit, OnDestroy {
    * @returns Unique identifier for the slide
    */
   trackBySlide(index: number, slide: CarouselSlide): string {
-    return slide.imageUrl || index.toString();
+    return slide.carousalImagePath || index.toString();
   }
   
   /**

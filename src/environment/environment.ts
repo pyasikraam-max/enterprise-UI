@@ -12,8 +12,8 @@ export const environment = {
   /**
    * API base URL for development
    */
-  apiUrl: 'https://37ugj4jt0h.execute-api.ap-south-1.amazonaws.com/dev/dev',
-  s3Url: 'https://productsbucket01.s3.ap-south-1.amazonaws.com',
+  apiUrl: 'https://q2663ltytg.execute-api.eu-west-3.amazonaws.com/dev/dev',
+  s3Url: 'https://restaurant-items-bucket.s3.eu-west-3.amazonaws.com/',
   
   /**
    * Application name

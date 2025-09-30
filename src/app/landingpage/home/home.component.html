@@ -11,10 +11,10 @@
                     <div class="row g-4 text-center justify-content-center">
                         <div class="col-12 col-md-6 col-lg-4" *ngFor="let section of aboutSections"
                             [attr.data-aos]="'fade-up'" [attr.data-aos-duration]="'1000'"
-                            [attr.data-aos-delay]="section.delay">
-                            <div class="about-box p-4 rounded shadow" [ngClass]="section.colorClass">
-                                <h4 class="mb-2">{{ section.title }}</h4>
-                                <p class="about-text">{{ section.text }}</p>
+                            [attr.data-aos-delay]="+section.delay">
+                            <div class="about-box p-4 rounded shadow" [ngStyle]="{'background':section.colorStyle,'border-left':'5px solid'+section.borderColorStyle}">
+                                <h4 class="mb-2">{{ section.aboutTitle }}</h4>
+                                <p class="about-text">{{ section.aboutSubTitle }}</p>
                             </div>
                         </div>
                     </div>
@@ -39,22 +39,22 @@
                 </div>
 
                 <!--Banner Section Part-->
-                <div class="col-12 pt-2 position-relative" data-aos="fade-left"
-                    [attr.data-aos-delay]="bannerContent.aosDelay">
-                    <div class="france-banner-text"
-                        *ngIf="bannerContent.subtitle || bannerContent.title || bannerContent.description|| bannerContent.buttonText || bannerContent.imageUrl">
-                        <p *ngIf="bannerContent.subtitle" class="banner-subtitle">{{ bannerContent.subtitle }}</p>
-                        <p *ngIf="bannerContent.title" class="banner-title">{{ bannerContent.title }}</p>
-                        <p *ngIf="bannerContent.description" class="banner-description">{{ bannerContent.description }}
+                <ng-container *ngIf="bannerContent">
+                <div class="col-12 pt-2 " [attr.data-aos]="'fade-left'" [attr.data-aos-duration]="'5000'">
+                    <div class="france-banner-text">
+                        <p *ngIf="bannerContent?.bannerTitle" class="banner-subtitle">{{ bannerContent?.bannerTitle }}</p>
+                        <p *ngIf="bannerContent?.bannerSubTitle" class="banner-title">{{ bannerContent?.bannerSubTitle }}</p>
+                        <p *ngIf="bannerContent?.description" class="banner-description">{{ bannerContent?.description }}
                         </p>
-                        <button *ngIf="bannerContent.buttonText" class="banner-btn" mat-icon-button
+                        <button *ngIf="bannerContent?.buttonText" class="banner-btn" mat-icon-button
                             aria-label="Banner button">
-                            {{ bannerContent.buttonText }}
+                            {{ bannerContent?.buttonText }}
                         </button>
                     </div>
-                    <img *ngIf="bannerContent.imageUrl" [src]="bannerContent.imageUrl" alt="Landing Page Image"
+                    <img *ngIf="bannerContent?.bannerImagePath" [src]="s3Url+bannerContent?.bannerImagePath" alt="Landing Page Image"
                         class="img-fluid landingpage-image france-banner-img">
                 </div>
+                </ng-container>
 
             </div>
         </div>

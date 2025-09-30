@@ -12,19 +12,18 @@
     
     <swiper-slide *ngFor="let slide of slides; trackBy: trackBySlide" 
                   class="carousel-slide"
-                  (click)="onSlideClick(slide)">
+                  >
       <div class="slide-content">
         <img 
-          [src]="slide.imageUrl" 
-          [alt]="slide.altText"
+          [src]="s3Url + slide.carousalImagePath" 
           class="slide-image"
           (error)="onImageError($event, slide)"
           loading="lazy" />
         
-        <div class="slide-overlay" *ngIf="slide.title || slide.description">
+        <div class="slide-overlay" *ngIf="slide.carousalTitle || slide.carousalSubTitle">
           <div class="slide-text">
-            <h3 class="slide-title" *ngIf="slide.title">{{ slide.title }}</h3>
-            <p class="slide-description" *ngIf="slide.description">{{ slide.description }}</p>
+            <h3 class="slide-title" *ngIf="slide.carousalTitle">{{ slide.carousalTitle }}</h3>
+            <p class="slide-description" *ngIf="slide.carousalSubTitle">{{ slide.carousalSubTitle }}</p>
           </div>
         </div>
       </div>

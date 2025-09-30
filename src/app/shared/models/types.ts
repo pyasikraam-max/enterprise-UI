@@ -161,28 +161,9 @@ export interface AuthCredentials {
  * Interface for carousel slide data
  */
 export interface CarouselSlide {
-  /**
-   * Image URL for the slide
-   */
-  imageUrl: string;
-  
-  /**
-   * Alt text for accessibility
-   */
-  altText: string;
-  
-  /**
-   * Optional title for the slide
-   */
-  title?: string;
-  
-  /**
-   * Optional description for the slide
-   */
-  description?: string;
-  
-  /**
-   * Optional link for the slide
-   */
-  link?: string;
+  id: number;
+  company_id:number;
+  carousalImagePath?:string;
+  carousalTitle?:string;
+  carousalSubTitle?:string;  
 }

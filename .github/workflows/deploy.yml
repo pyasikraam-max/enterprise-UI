@@ -1,0 +1,40 @@
+name: Build & Deploy Angular to S3
+
+on:
+  push:
+    branches:
+      - main   # change if you use another branch
+
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Checkout repo code
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      # 2. Set up Node.js
+      - name: Set up Node
+        uses: actions/setup-node@v3
+        with:
+          node-version: '22'
+
+      # 3. Install dependencies
+      - name: Install Dependencies
+        run: npm install
+
+      # 4. Build Angular app
+      - name: Build Angular
+        run: npm run build -- --configuration production
+
+      # 5. Deploy build output to S3
+      - name: Deploy to S3
+        uses: aws-actions/s3-sync@v2
+        with:
+          bucket: restaurant-france           # 🔹 replace with your bucket name
+          region: eu-west-3                  # 🔹 replace with your AWS region
+          source-dir: dist/productweb/browser # 🔹 replace with your Angular project name
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}

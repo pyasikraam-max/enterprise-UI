@@ -3,7 +3,7 @@ name: Build & Deploy Angular to S3
 on:
   push:
     branches:
-      - main   # change if you use another branch
+      - master   # change if you use another branch
 
 jobs:
   build-deploy:

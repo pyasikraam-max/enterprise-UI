@@ -1,40 +1,45 @@
-name: Build & Deploy Angular to S3
+name: Deploy Angular to S3
 
 on:
   push:
     branches:
-      - master   # change if you use another branch
+      - main  # Deploy when pushing to main branch
 
 jobs:
-  build-deploy:
+  deploy:
     runs-on: ubuntu-latest
 
     steps:
-      # 1. Checkout repo code
-      - name: Checkout Code
+      # 1️⃣ Checkout the repo
+      - name: Checkout code
         uses: actions/checkout@v3
 
-      # 2. Set up Node.js
-      - name: Set up Node
+      # 2️⃣ Setup Node.js
+      - name: Setup Node
         uses: actions/setup-node@v3
         with:
-          node-version: '22'
+          node-version: 20
 
-      # 3. Install dependencies
-      - name: Install Dependencies
-        run: npm install
+      # 3️⃣ Install dependencies
+      - name: Install dependencies
+        run: npm ci
 
-      # 4. Build Angular app
+      # 4️⃣ Build Angular project
       - name: Build Angular
         run: npm run build -- --configuration production
 
-      # 5. Deploy build output to S3
-      - name: Deploy to S3
+      # 5️⃣ Configure AWS credentials
+      - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v2
         with:
-          bucket: restaurant-france           # 🔹 replace with your bucket name
-          region: eu-west-3                  # 🔹 replace with your AWS region
-          source-dir: dist/productweb/browser # 🔹 replace with your Angular project name
-        env:
-          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ secrets.AWS_REGION }}
+
+      # 6️⃣ Sync build output to S3
+      - name: Sync files to S3
+        uses: aws-actions/s3-sync@v1
+        with:
+          source-dir: dist/productweb/browser
+          bucket: ${{ secrets.S3_BUCKET_NAME }}
+          delete: true

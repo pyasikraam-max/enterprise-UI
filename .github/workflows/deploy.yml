@@ -2,6 +2,11 @@ name: Deploy Angular to S3
 
 on:
   workflow_dispatch:  # Manual trigger
+    inputs:
+      deploy-message:
+        description: 'Optional deploy message'
+        required: false
+        default: 'Manual deploy'
   schedule:
     - cron: '30 5 * * *'   # 11:00 IST
     - cron: '30 12 * * *'  # 18:00 IST
@@ -15,22 +20,30 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v3
 
-      # 2️⃣ Exit if not master
+      # 2️⃣ Log deployment info
+      - name: Deployment info
+        run: |
+          echo "Triggered by: $GITHUB_ACTOR"
+          echo "Branch: $GITHUB_REF_NAME"
+          echo "UTC Time: $(date -u +"%Y-%m-%d %H:%M:%S")"
+          echo "IST Time: $(TZ='Asia/Kolkata' date +"%Y-%m-%d %H:%M:%S")"
+          echo "Deploy message: ${{ github.event.inputs.deploy-message }}"
+
+      # 3️⃣ Exit if not master branch
       - name: Check branch
         run: |
-          echo "Branch: $GITHUB_REF_NAME"
           if [[ "$GITHUB_REF_NAME" != "master" ]]; then
             echo "This workflow only runs on master branch. Exiting."
             exit 0
           fi
 
-      # 3️⃣ Setup Node.js
+      # 4️⃣ Setup Node.js
       - name: Setup Node
         uses: actions/setup-node@v3
         with:
           node-version: 20
 
-      # 4️⃣ Cache npm dependencies
+      # 5️⃣ Cache npm dependencies
       - name: Cache npm dependencies
         uses: actions/cache@v3
         with:
@@ -39,15 +52,15 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-node-
 
-      # 5️⃣ Install dependencies
+      # 6️⃣ Install dependencies
       - name: Install dependencies
         run: npm ci
 
-      # 6️⃣ Build Angular project
+      # 7️⃣ Build Angular project
       - name: Build Angular
         run: npm run build -- --configuration production
 
-      # 7️⃣ Configure AWS credentials
+      # 8️⃣ Configure AWS credentials
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v2
         with:
@@ -55,7 +68,7 @@ jobs:
           aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           aws-region: ${{ secrets.AWS_REGION }}
 
-      # 8️⃣ Sync build output to S3
+      # 9️⃣ Sync build output to S3
       - name: Sync files to S3
         run: |
           aws s3 sync ./dist/productweb/browser s3://${{ secrets.S3_BUCKET_NAME }} --delete

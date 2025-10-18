@@ -33,8 +33,8 @@
                       Add to Cart
                     </button>
                     <span style="place-content: center;margin-left: 10px;" *ngIf="quantityValue(subproduct) > 0">{{ quantityValue(subproduct) }}</span>
-                    <button mat-icon-button color="warn">
-                      <mat-icon (click)="removeItemToCart(subproduct)">delete</mat-icon>
+                    <button mat-icon-button (click)="removeItemToCart(subproduct)" *ngIf="quantityValue(subproduct) > 0">
+                      <mat-icon>delete</mat-icon>
                     </button>
                   </div>
                 </div>

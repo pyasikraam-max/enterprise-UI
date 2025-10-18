@@ -13,6 +13,7 @@ import { CartStructure } from '../../state/cart/cart.model';
 import { selectCartItems, selectCartTotal } from '../../state/cart/cart.selectors';
 import * as cartActions from '../../state/cart/cart.actions';
 import { Observable } from 'rxjs';
+import { map } from 'rxjs/operators';
 
 @Component({
   selector: 'app-products',
@@ -30,9 +31,14 @@ export class ProductsComponent implements OnInit {
   loading: boolean = true;
   cartItems$!: Observable<CartStructure[]>;
   total$: any;
+  vals!: number;
+  cartItems!: CartStructure[];
   constructor(private productService: ProductService, private store: Store) {
     this.cartItems$ = this.store.select(selectCartItems);
     this.total$ = this.store.select(selectCartTotal);
+    this.cartItems$.subscribe(items => {
+      this.cartItems = items;
+    })
   }
 
   ngOnInit() {
@@ -46,6 +52,11 @@ export class ProductsComponent implements OnInit {
       this.loading = false;
     });
   }
+  quantityValue(product: CartStructure) {
+    const found = this.cartItems.find(i => i.id === product.id);
+        return found ? found.quantity : 0;
+  }
+  
 
   addItemToCart(product: CartStructure) {
     const itemForCart = { ...product, quantity: 1 };

@@ -24,7 +24,7 @@
   background-color: #fff;
   border: 1px solid #ddd;
   border-radius: 12px;
-  width: 200px;
+  width: 225px;
   text-align: center;
   padding: 10px;
   transition: transform 0.2s, box-shadow 0.2s;
@@ -74,20 +74,21 @@
 }
 
 /* 🛒 Cart Section Styling */
+/* --- Cart Section Modernized --- */
 .cart-section {
-  background-color: #ffffff;
-  border-radius: 10px;
+  background: #fff;
+  border-radius: 16px;
   margin: 20px auto;
-  padding: 15px 20px;
-  max-width: 400px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  max-width: 420px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
 }
 
 .cart-title {
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 600;
   color: #4b3d2a;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
   text-align: center;
 }
 
@@ -95,12 +96,12 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: #f9f7f4;
-  border-radius: 8px;
-  padding: 8px 12px;
-  margin-bottom: 8px;
+  background: #fdf5e6;
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin-bottom: 10px;
   font-size: 15px;
-  color: #333;
+  color: #3e2f23;
 
   .item-name {
     font-weight: 500;
@@ -108,7 +109,7 @@
 
   .item-quantity {
     font-size: 14px;
-    color: #777;
+    color: #886d4d;
   }
 
   .item-price {
@@ -119,17 +120,19 @@
 
 .empty-cart {
   text-align: center;
-  color: #777;
-  padding: 10px 0;
+  color: #b0a18f;
   font-style: italic;
+  padding: 12px 0;
 }
 
 .cart-total {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-top: 12px;
+  margin-top: 15px;
   font-size: 16px;
-  border-top: 1px solid #ddd;
-  padding-top: 10px;
+  border-top: 1px solid #eee;
+  padding-top: 12px;
+  font-weight: 600;
+  color: #3e2f23;
 }

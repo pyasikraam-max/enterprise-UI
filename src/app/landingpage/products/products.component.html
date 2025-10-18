@@ -20,7 +20,7 @@
             </mat-expansion-panel-header>
 
             <div class="subproducts-container">
-              <div *ngFor="let subproduct of product.Subproducts" class="subproduct-card">
+              <div *ngFor="let subproduct of product.Subproducts;let i = index;" class="subproduct-card">
                 <div class="subproduct-image">
                   <img [src]="s3Url + '/' + subproduct.imagePath" alt="Subproduct Image"
                     (load)="subproduct.loaded = true" [hidden]="!subproduct.loaded" />
@@ -32,6 +32,7 @@
                     <button mat-stroked-button color="primary" (click)="addItemToCart(subproduct)">
                       Add to Cart
                     </button>
+                    <span style="place-content: center;margin-left: 10px;" *ngIf="quantityValue(subproduct) > 0">{{ quantityValue(subproduct) }}</span>
                     <button mat-icon-button color="warn">
                       <mat-icon (click)="removeItemToCart(subproduct)">delete</mat-icon>
                     </button>

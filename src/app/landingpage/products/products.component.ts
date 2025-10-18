@@ -14,6 +14,8 @@ import { selectCartItems, selectCartTotal } from '../../state/cart/cart.selector
 import * as cartActions from '../../state/cart/cart.actions';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
+import { MatDialog } from '@angular/material/dialog';
+import { CartDialogComponent } from '../../shared/popups/cart-dialog/cart-dialog.component';
 
 @Component({
   selector: 'app-products',
@@ -33,7 +35,7 @@ export class ProductsComponent implements OnInit {
   total$: any;
   vals!: number;
   cartItems!: CartStructure[];
-  constructor(private productService: ProductService, private store: Store) {
+  constructor(private productService: ProductService, private store: Store, private dialog: MatDialog) {
     this.cartItems$ = this.store.select(selectCartItems);
     this.total$ = this.store.select(selectCartTotal);
     this.cartItems$.subscribe(items => {
@@ -52,11 +54,20 @@ export class ProductsComponent implements OnInit {
       this.loading = false;
     });
   }
+
+  openCartDialog() {
+    this.dialog.open(CartDialogComponent, {
+      width: '420px',
+      maxHeight: '80vh', // so cart scrolls if too long
+      panelClass: 'custom-cart-dialog'
+    });
+  }
+
   quantityValue(product: CartStructure) {
     const found = this.cartItems.find(i => i.id === product.id);
-        return found ? found.quantity : 0;
+    return found ? found.quantity : 0;
   }
-  
+
 
   addItemToCart(product: CartStructure) {
     const itemForCart = { ...product, quantity: 1 };

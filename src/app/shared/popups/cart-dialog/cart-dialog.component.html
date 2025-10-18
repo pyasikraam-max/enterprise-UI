@@ -1,0 +1,30 @@
+<div class="cart-section">
+    <h3 class="cart-title">🛒 Your Cart</h3>
+
+    <ng-container *ngIf="cartItems$ | async as cartItems">
+        <div *ngIf="cartItems.length > 0">
+            <div class="cart-item" *ngFor="let item of cartItems">
+                <div class="cart-item-info">
+                    <span class="item-name">{{ item.name }}</span>
+                    <span class="item-quantity"> x {{ item.quantity }}</span>
+                </div>
+                <span class="item-price">{{ item.price * item.quantity | currency:'INR' }}</span>
+                <span>
+                    <button mat-icon-button color="warn" (click)="addItemToCart(item)">
+                        <mat-icon>add</mat-icon>
+                    </button>
+                    <button mat-icon-button color="warn" (click)="removeItemToCart(item)">
+                        <mat-icon>delete</mat-icon>
+                    </button>
+                </span>
+            </div>
+            <div class="cart-total">
+                <span>Total:</span>
+                <strong>{{ total$ | async | currency:'INR' }}</strong>
+            </div>
+        </div>
+        <div *ngIf="cartItems.length == 0" class="empty-cart">
+            Your cart is empty.
+        </div>
+    </ng-container>
+</div>

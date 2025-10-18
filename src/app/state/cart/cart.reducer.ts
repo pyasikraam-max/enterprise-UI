@@ -2,10 +2,10 @@ import { createAction, createReducer, on, props } from '@ngrx/store';
 import * as cartActions from './cart.actions'
 import { CartStorage, CartStructure } from './cart.model';
 
-const initialState: CartStorage = {
-    items: [],
-    total: 0
-}
+const savedCart = localStorage.getItem('cart');
+const initialState: CartStorage = savedCart
+  ? JSON.parse(savedCart)
+  : { items: [], total: 0 };
 
 function totalCalculation(cart: CartStructure[]) {
     let total = 0;

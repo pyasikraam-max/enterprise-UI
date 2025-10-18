@@ -8,40 +8,52 @@ import { MenuGroup, SubMenuItem } from './product.model';
 import { ProductService } from '../../shared/services/product.service';
 import { environment } from '../../../environment/environment';
 import { MATERIAL_IMPORTS } from '../../shared/files/material.component';
+import { Store } from '@ngrx/store';
+import { CartStructure } from '../../state/cart/cart.model';
+import { selectCartItems, selectCartTotal } from '../../state/cart/cart.selectors';
+import * as cartActions from '../../state/cart/cart.actions';
+import { Observable } from 'rxjs';
 
 @Component({
-    selector: 'app-products',
-    standalone:true,
-    imports: [CommonModule, TranslateModule, ...MATERIAL_IMPORTS],
-    templateUrl: './products.component.html',
-    styleUrl: './products.component.scss',
-    encapsulation: ViewEncapsulation.None
+  selector: 'app-products',
+  standalone: true,
+  imports: [CommonModule, TranslateModule, ...MATERIAL_IMPORTS],
+  templateUrl: './products.component.html',
+  styleUrl: './products.component.scss',
+  encapsulation: ViewEncapsulation.None
 })
 export class ProductsComponent implements OnInit {
- 
-   menuItems :MenuGroup[] = [];
+
+  menuItems: MenuGroup[] = [];
   groupedMenu: any = [];
   s3Url = environment.s3Url;
   loading: boolean = true;
-   constructor(private productService: ProductService ) { }
- 
-   ngOnInit() {
+  cartItems$!: Observable<CartStructure[]>;
+  total$: any;
+  constructor(private productService: ProductService, private store: Store) {
+    this.cartItems$ = this.store.select(selectCartItems);
+    this.total$ = this.store.select(selectCartTotal);
+  }
+
+  ngOnInit() {
     let companyId = 1;
-         this.productService.getProducts(companyId).subscribe((data:any) => {
-       console.log('Menu items loaded:', _.groupBy(data, 'group') );
-       this.groupedMenu = data.products;
-       this.loading = false;
-     }, error => {
-       console.error('Error loading menu items:', error);
-       this.loading = false;
-     });
-   }
-   getallItems(menu: SubMenuItem[]): string {
-   return menu
- .map(s => s.item)
-     .join(', ');
- }
- onExpand(submenu: SubMenuItem) {
-   submenu.isExpanded = !submenu.isExpanded;
- }
+    this.productService.getProducts(companyId).subscribe((data: any) => {
+      console.log('Menu items loaded:', _.groupBy(data, 'group'));
+      this.groupedMenu = data.products;
+      this.loading = false;
+    }, error => {
+      console.error('Error loading menu items:', error);
+      this.loading = false;
+    });
+  }
+
+  addItemToCart(product: CartStructure) {
+    const itemForCart = { ...product, quantity: 1 };
+    this.store.dispatch(cartActions.addCart({ item: itemForCart }))
+  }
+
+  removeItemToCart(product: CartStructure) {
+    this.store.dispatch(cartActions.removeCart({ id: product.id }))
+  }
+
 }

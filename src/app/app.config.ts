@@ -11,6 +11,10 @@ import { PagesRoutes } from './pages/pages.routes';
 import { ConfigService } from './shared/services/config.service';
 import { authInterceptor } from './shared/interceptors/auth.interceptor';
 import { pendingRequestsInterceptor$ } from 'ng-http-loader';
+import { cartReducer } from './state/cart/cart.reducer';
+import { provideStore } from '@ngrx/store';
+import { provideEffects } from '@ngrx/effects';
+
 /**
  * Factory function for creating the HTTP loader for translations.
  * This loader fetches translation files from the assets/i18n directory.
@@ -42,6 +46,9 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter([...routes, ...LandingpageRoutes, ...PagesRoutes]),
+    provideAnimationsAsync(),
+    provideStore({ cart: cartReducer}),
+    // provideEffects([CartEffects]),
     provideAnimationsAsync(),
     provideHttpClient(
     withInterceptors([authInterceptor,pendingRequestsInterceptor$])

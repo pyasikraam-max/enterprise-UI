@@ -1,53 +1,76 @@
-<div class="w-100 g-0" style="background-color: #f9f7f4;height: calc(100% - 100px) !important;overflow-y: auto;">
+<div class="w-100 g-0 cart-wrapper">
   <div class="row g-0">
-    <div class="col-12  d-flex justify-content-center align-items-center">
-      <span class="text-center p-3" style="font-size: 20px;color: #6f4b15;font-style: oblique;">We will be back soon with the menu!</span>
+    <div class="col-12 d-flex justify-content-center align-items-center">
+      <span class="text-center p-3 coming-soon-text">
+        We will be back soon with the menu!
+      </span>
     </div>
-<mat-accordion multi>
-  <!-- Loop through sections -->
-  <mat-expansion-panel *ngFor="let section of groupedMenu">
-    <mat-expansion-panel-header>
-      <mat-panel-title>{{ section.sectionName }}</mat-panel-title>
-    </mat-expansion-panel-header>
 
-    <!-- Nested accordion for products -->
+    <!-- Menu Accordion -->
     <mat-accordion multi>
-      <mat-expansion-panel *ngFor="let product of section.Products" [expanded]="false">
+      <mat-expansion-panel *ngFor="let section of groupedMenu">
         <mat-expansion-panel-header>
-          <mat-panel-title>{{ product.name }}</mat-panel-title>
+          <mat-panel-title>{{ section.sectionName }}</mat-panel-title>
         </mat-expansion-panel-header>
 
-        <div class="subproducts-container">
-          <div *ngFor="let subproduct of product.Subproducts" class="subproduct-card">
-            <div class="subproduct-image">
-              <img [src]="s3Url + '/' + subproduct.imagePath" alt="Subproduct Image"
-                   (load)="subproduct.loaded = true" [hidden]="!subproduct.loaded">
-            </div>
-            <div class="subproduct-details">
-              <h5>{{ subproduct.name }}</h5>
-              <p>{{ subproduct.price }} Rs</p>
-            </div>
-          </div>
+        <mat-accordion multi>
+          <mat-expansion-panel *ngFor="let product of section.Products" [expanded]="false">
+            <mat-expansion-panel-header>
+              <mat-panel-title>{{ product.name }}</mat-panel-title>
+            </mat-expansion-panel-header>
 
-          <div *ngIf="!product?.Subproducts || product?.Subproducts.length === 0" class="no-subproducts">
-            No subproducts available
-          </div>
-        </div>
+            <div class="subproducts-container">
+              <div *ngFor="let subproduct of product.Subproducts" class="subproduct-card">
+                <div class="subproduct-image">
+                  <img [src]="s3Url + '/' + subproduct.imagePath" alt="Subproduct Image"
+                    (load)="subproduct.loaded = true" [hidden]="!subproduct.loaded" />
+                </div>
+                <div class="subproduct-details">
+                  <h5>{{ subproduct.name }}</h5>
+                  <p>{{ subproduct.price }} Rs</p>
+                  <div class="button-group">
+                    <button mat-stroked-button color="primary" (click)="addItemToCart(subproduct)">
+                      Add to Cart
+                    </button>
+                    <button mat-icon-button color="warn">
+                      <mat-icon (click)="removeItemToCart(subproduct)">delete</mat-icon>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div *ngIf="!product?.Subproducts?.length" class="no-subproducts">
+                No subproducts available
+              </div>
+            </div>
+          </mat-expansion-panel>
+        </mat-accordion>
       </mat-expansion-panel>
     </mat-accordion>
 
-  </mat-expansion-panel>
-</mat-accordion>
+    <!-- 🛒 Cart Section -->
+    <div class="cart-section">
+      <h3 class="cart-title">🛒 Your Cart</h3>
 
+      <ng-container *ngIf="cartItems$ | async as cartItems">
+        <div *ngIf="cartItems.length > 0">
+          <div class="cart-item" *ngFor="let item of cartItems; let i = index">
+            <div class="cart-item-info">
+              <span class="item-name">{{ item.name }}</span>
+              <span class="item-quantity"> x {{ item.quantity }}</span>
+            </div>
+            <span class="item-price">{{ item.price * item.quantity | currency:'INR' }}</span>
+          </div>
+          <div class="cart-total">
+            <span>Total:</span>
+            <strong>{{ total$ | async | currency:'INR' }}</strong>
+          </div>
+        </div>
 
-
+        <div *ngIf="cartItems.length == 0" class="empty-cart">
+          Your cart is empty.
+        </div>
+      </ng-container>
+    </div>
   </div>
-
-    <!-- <div class="row g-0 ps-2 pe-2 pb-2 justify-content-center" style="background-color: #f9f7f4;">
-
-
-    </div> -->
-
-
-
 </div>

@@ -9,7 +9,7 @@
                     <span class="item-quantity"> x {{ item.quantity }}</span>
                 </div>
                 <span class="item-price">{{ item.price * item.quantity | currency:'INR' }}</span>
-                <span>
+                <span class="button-adjust">
                     <button mat-icon-button color="warn" (click)="addItemToCart(item)">
                         <mat-icon>add</mat-icon>
                     </button>

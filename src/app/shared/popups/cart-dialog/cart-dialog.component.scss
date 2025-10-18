@@ -29,7 +29,7 @@
 
     .item-name {
         font-weight: 500;
-        width: 89px;
+        width: 100px;
         display: block;
         white-space: nowrap;
         overflow: hidden;
@@ -64,4 +64,39 @@
     padding-top: 12px;
     font-weight: 600;
     color: #3e2f23;
+}
+
+//Mobile
+@media (max-width: 480px) {
+    .cart-item {
+        display: block;
+
+        .cart-item-info {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .item-name {
+            font-weight: 500;
+            padding-right: 5px;
+            width: auto;
+            display: block;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .item-price {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .button-adjust {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    }
 }

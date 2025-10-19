@@ -83,9 +83,6 @@ export class HeaderComponent {
     this.currentLang = lang;
   }
 
-  /**
-   * Toggles the language dropdown menu
-   */
   openLangDropdown(): void {
     this.showLang = !this.showLang;
     this.showLangDevice = !this.showLangDevice;

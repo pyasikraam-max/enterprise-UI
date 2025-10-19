@@ -3,7 +3,7 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { MATERIAL_IMPORTS } from '../../files/material.component';
 import { CommonModule } from '@angular/common';
 import { HeaderMenu } from '../../models/types';
-import { Router } from '@angular/router';
+import { NavigationEnd, Router } from '@angular/router';
 import {
   MAT_DIALOG_DATA,
   MatDialog,
@@ -49,7 +49,7 @@ export class HeaderComponent {
     this.initializeComponent();
     this.router.events.subscribe(event => {
       // Only update on NavigationEnd
-      if (event.constructor.name === "NavigationEnd") {
+      if (event instanceof NavigationEnd) {
         this.currentRoute = this.router.url;
       }
     });

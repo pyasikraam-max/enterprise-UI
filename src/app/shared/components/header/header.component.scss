@@ -1,6 +1,6 @@
 .header-container {
   background: linear-gradient(135deg, #eadcdf, #db9fa5);
-  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
   padding: 0 25px;
   font-family: 'Poppins', sans-serif;
   position: sticky;
@@ -10,9 +10,10 @@
   .header-logo {
     height: 60px;
     transition: transform 0.3s ease, filter 0.3s ease;
+
     &:hover {
       transform: scale(1.05);
-      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
     }
   }
 
@@ -38,15 +39,16 @@
     }
 
     &:hover {
-      color: #f23a80;
-      cursor: pointer;
-
-      .hover-underline {
-        width: 100%;
-      }
-
       transform: scale(1.03);
+      color: #660a2d;
+      cursor: pointer;
     }
+
+    &.active .hover-underline {
+      width: 100%;
+    }
+
+    transform: scale(1.03);
   }
 
   .lang-icon {
@@ -63,9 +65,9 @@
   /* Glassmorphism dropdowns */
   .glass-dropdown {
     backdrop-filter: blur(10px);
-    background: rgba(255,255,255,0.85);
+    background: rgba(255, 255, 255, 0.85);
     border-radius: 10px;
-    box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
     padding: 10px;
     min-width: 180px;
   }
@@ -77,7 +79,7 @@
     left: 0;
     width: 100vw;
     height: 100vh;
-    background: rgba(0,0,0,0.4);
+    background: rgba(0, 0, 0, 0.4);
     z-index: 998;
   }
 
@@ -85,8 +87,8 @@
     position: fixed;
     top: 0;
     right: 0;
-    width: 100vw;      // full width
-    height: 100vh;     // full height
+    width: 100vw; // full width
+    height: 100vh; // full height
     background: linear-gradient(180deg, #F7F0E5, #EDE2D1);
     padding: 30px 20px 20px 20px; // space for logo + menu
     z-index: 999;
@@ -100,6 +102,7 @@
       height: 60px;
       margin-bottom: 30px;
       transition: transform 0.3s ease;
+
       &:hover {
         transform: scale(1.05);
       }
@@ -112,7 +115,7 @@
       font-size: 18px;
       font-weight: 500;
       color: #5c4d3d;
-      border-bottom: 1px solid rgba(92,77,61,0.2);
+      border-bottom: 1px solid rgba(92, 77, 61, 0.2);
       transition: all 0.3s ease;
 
       &:hover {
@@ -134,8 +137,15 @@
 
 /* Mobile slide animation */
 @keyframes slideRightFull {
-  0% { transform: translateX(100%); opacity: 0; }
-  100% { transform: translateX(0); opacity: 1; }
+  0% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
 }
 
 /* Burger icon hover */

@@ -6,41 +6,41 @@
       <img src="../../../../assets/icons/restaurant-icon.png" alt="Logo" class="header-logo">
     </div>
 
-<!-- Desktop Menu -->
-<div class="d-none d-lg-flex col-lg-8 align-items-center justify-content-end position-relative">
-  @for (item of headerMenus; track $index) {
-    @if (item.label != 'language') {
-      <div class="header-menu-item cursor-pointer" (click)="redirection(item)">
+    <!-- Desktop Menu -->
+    <div class="d-none d-lg-flex col-lg-8 align-items-center justify-content-end position-relative">
+      @for (item of headerMenus; track $index) {
+      @if (item.label != 'language') {
+      <div class="header-menu-item cursor-pointer" [class.active]="isActive(item)" (click)="redirection(item)">
         {{item.label | translate }}
         <span class="hover-underline"></span>
       </div>
-    }
-    @else {
+      }
+      @else {
       <div #langMenu class="position-relative d-inline-block">
         <mat-icon class="lang-icon cursor-pointer" (click)="redirection(item)">{{item.icon}}</mat-icon>
         @if (showLang) {
-          <div class="header-dropdown-position glass-dropdown">
-            <mat-form-field appearance="outline" class="w-100 m-0">
-              <mat-label>Language</mat-label>
-              <mat-select (selectionChange)="switchLang($event.value); showLang = false" [value]="currentLang"
-                          (closed)="showLang = false">
-                <mat-option *ngFor="let lang of languageOptions" [value]="lang.code">
-                  {{ lang.label }}
-                </mat-option>
-              </mat-select>
-            </mat-form-field>
-          </div>
+        <div class="header-dropdown-position glass-dropdown">
+          <mat-form-field appearance="outline" class="w-100 m-0">
+            <mat-label>Language</mat-label>
+            <mat-select (selectionChange)="switchLang($event.value); showLang = false" [value]="currentLang"
+              (closed)="showLang = false">
+              <mat-option *ngFor="let lang of languageOptions" [value]="lang.code">
+                {{ lang.label }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
         }
       </div>
-    }
-  }
+      }
+      }
 
-  <!-- Center Animation -->
-<!-- <div class="header-center-animation position-absolute">
+      <!-- Center Animation -->
+      <!-- <div class="header-center-animation position-absolute">
   <img src="../../../../assets/icons/icon.png" alt="Chicken" class="chicken-icon">
      <span class="chicken-icon">Fresh Hot Chicken For you</span>
 </div> -->
-  </div>
+    </div>
 
 
 
@@ -68,8 +68,8 @@
           <div class="header-dropdown-position-device glass-dropdown">
             <mat-form-field appearance="outline" class="w-100 m-0">
               <mat-label>Language</mat-label>
-              <mat-select (selectionChange)="switchLang($event.value); showLangDevice = false"
-                          [value]="currentLang" (closed)="showLangDevice = false">
+              <mat-select (selectionChange)="switchLang($event.value); showLangDevice = false" [value]="currentLang"
+                (closed)="showLangDevice = false">
                 <mat-option *ngFor="let lang of languageOptions" [value]="lang.code">
                   {{ lang.label }}
                 </mat-option>
@@ -82,4 +82,4 @@
       }
     </div>
 
-</div>
+  </div>

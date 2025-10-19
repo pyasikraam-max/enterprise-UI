@@ -16,90 +16,56 @@ import {
 import { SigninComponent } from '../../popup-components/signin/signin.component';
 import { ConfigService } from '../../services/config.service';
 
-/**
- * Header component that provides navigation, language switching, and user authentication.
- * This component is responsible for the main navigation menu, language selection,
- * and accessing authentication dialogs.
- */
 @Component({
-    selector: 'app-header',
-    standalone:true,
-    imports: [CommonModule, ...MATERIAL_IMPORTS, TranslateModule ],
-    templateUrl: './header.component.html',
-    styleUrl: './header.component.scss'
+  selector: 'app-header',
+  standalone: true,
+  imports: [CommonModule, ...MATERIAL_IMPORTS, TranslateModule],
+  templateUrl: './header.component.html',
+  styleUrl: './header.component.scss'
 })
 export class HeaderComponent {
-  /**
-   * Current selected language code
-   */
-  currentLang = 'en';
-  
-  /**
-   * Flag to show/hide language dropdown
-   */
-  showLang: boolean = false;
-  
-  /**
-   * Flag to show/hide language dropdown on mobile devices
-   */
-  showLangDevice: boolean = false;
-  
-  /**
-   * Reference to the language menu element
-   */
-  @ViewChild('langMenu') langMenu!: ElementRef;
-  
-  /**
-   * Array of header menu items loaded from configuration
-   */
+
   headerMenus: HeaderMenu[] = [];
-  
-  /**
-   * Available language options for the application
-   */
   languageOptions = [
     { code: 'en', label: 'English' },
     { code: 'fr', label: 'Français' },
     { code: 'tn', label: 'தமிழ்' }
   ];
-  
-  /**
-   * Flag to show/hide mobile burger menu
-   */
   showBurgerMenu: boolean = false;
-
-  /**
-   * Creates an instance of HeaderComponent
-   * 
-   * @param translate - Translation service for internationalization
-   * @param eRef - Element reference for the component
-   * @param router - Router service for navigation
-   * @param cdr - Change detector for manual change detection
-   * @param dialog - Material dialog service for popups
-   * @param config - Configuration service for loading app settings
-   */
   readonly dialog = inject(MatDialog);
+  currentLang = 'en';
+  showLang: boolean = false;
+  showLangDevice: boolean = false;
+  @ViewChild('langMenu') langMenu!: ElementRef;
+  currentRoute: string = '';
+
   constructor(
-    private translate: TranslateService, 
-    private eRef: ElementRef, 
-    private router: Router, 
-    private cdr: ChangeDetectorRef, 
+    private translate: TranslateService,
+    private eRef: ElementRef,
+    private router: Router,
+    private cdr: ChangeDetectorRef,
     private config: ConfigService
   ) {
     this.initializeComponent();
+    this.router.events.subscribe(event => {
+      // Only update on NavigationEnd
+      if (event.constructor.name === "NavigationEnd") {
+        this.currentRoute = this.router.url;
+      }
+    });
   }
-  
+
   /**
    * Initializes the component with default settings
    */
   private initializeComponent(): void {
     // Load header menus from configuration
     this.headerMenus = this.config.get('headerMenus') as HeaderMenu[] || [];
-    
+
     // Configure translation service
     this.translate.addLangs(['en', 'tn', 'fr']);
     this.translate.setDefaultLang('en');
-    
+
     // Set browser language if supported
     const browserLang: any = this.translate.getBrowserLang();
     const supportedLang = browserLang?.match(/en|tn|fr/) ? browserLang : 'en';
@@ -135,7 +101,7 @@ export class HeaderComponent {
     if (option.label !== 'language') {
       this.showBurgerMenu = false;
     }
-    
+
     switch (option.text) {
       case 'home': // Home
         this.router.navigateByUrl('/home');
@@ -165,6 +131,11 @@ export class HeaderComponent {
         }
         break;
     }
+  }
+
+  isActive(item: HeaderMenu): boolean {
+    // Compare the route with item.text or item.link
+    return this.currentRoute === '/' + item.text;
   }
 
   /**
@@ -204,7 +175,7 @@ export class HeaderComponent {
       this.showLang = false;
     }
   }
-  
+
   /**
    * Toggles the mobile burger menu
    */

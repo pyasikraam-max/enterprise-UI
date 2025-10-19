@@ -60,7 +60,7 @@
         <!-- Menu Items -->
         @for (item of headerMenus; track $index) {
         <ng-container *ngIf="item.label !== 'language'; else langMenu">
-          <div class="header-menu-item-mobile cursor-pointer" (click)="redirection(item)">
+          <div class="header-menu-item-mobile cursor-pointer" [class.active]="isActive(item)" (click)="redirection(item)">
             {{ item.label | translate }}
           </div>
         </ng-container>

@@ -7,6 +7,8 @@ const initialState: CartStorage = savedCart
   ? JSON.parse(savedCart)
   : { items: [], total: 0 };
 
+const clearState: CartStorage = { items: [], total: 0 };
+
 function totalCalculation(cart: CartStructure[]) {
     let total = 0;
     cart.forEach(element => {
@@ -67,6 +69,6 @@ export const cartReducer = createReducer(
         }
     }),
     on(cartActions.resetCart, (state) => {
-        return initialState
+        return clearState
     })
 )

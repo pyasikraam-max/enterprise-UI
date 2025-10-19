@@ -1,8 +1,6 @@
-import { Component, OnInit, ViewEncapsulation } from '@angular/core';
+import { Component, inject, OnInit, ViewEncapsulation } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TranslateModule } from '@ngx-translate/core';
-import { FoodProduct } from '../../shared/models/types';
-import { HttpClient } from '@angular/common/http';
 import _ from 'lodash';
 import { MenuGroup, SubMenuItem } from './product.model';
 import { ProductService } from '../../shared/services/product.service';
@@ -11,11 +9,10 @@ import { MATERIAL_IMPORTS } from '../../shared/files/material.component';
 import { Store } from '@ngrx/store';
 import { CartStructure } from '../../state/cart/cart.model';
 import { selectCartItems, selectCartTotal } from '../../state/cart/cart.selectors';
-import * as cartActions from '../../state/cart/cart.actions';
 import { Observable } from 'rxjs';
-import { map } from 'rxjs/operators';
 import { MatDialog } from '@angular/material/dialog';
 import { CartDialogComponent } from '../../shared/popups/cart-dialog/cart-dialog.component';
+import { StoreService } from '../../shared/services/store.service';
 
 @Component({
   selector: 'app-products',
@@ -35,6 +32,7 @@ export class ProductsComponent implements OnInit {
   total$: any;
   vals!: number;
   cartItems!: CartStructure[];
+  storeService:StoreService = inject(StoreService);
   constructor(private productService: ProductService, private store: Store, private dialog: MatDialog) {
     this.cartItems$ = this.store.select(selectCartItems);
     this.total$ = this.store.select(selectCartTotal);
@@ -66,16 +64,6 @@ export class ProductsComponent implements OnInit {
   quantityValue(product: CartStructure) {
     const found = this.cartItems.find(i => i.id === product.id);
     return found ? found.quantity : 0;
-  }
-
-
-  addItemToCart(product: CartStructure) {
-    const itemForCart = { ...product, quantity: 1 };
-    this.store.dispatch(cartActions.addCart({ item: itemForCart }))
-  }
-
-  removeItemToCart(product: CartStructure) {
-    this.store.dispatch(cartActions.removeCart({ id: product.id }))
   }
 
 }

@@ -35,12 +35,12 @@
                   <h5>{{ subproduct.name }}</h5>
                   <p>{{ subproduct.price }} Rs</p>
                   <div class="button-group">
-                    <button mat-stroked-button color="primary" (click)="addItemToCart(subproduct)">
+                    <button mat-stroked-button color="primary" (click)="storeService.addItemToCart(subproduct)">
                       Add to Cart
                     </button>
                     <span style="place-content: center;margin-left: 10px;" *ngIf="quantityValue(subproduct) > 0">{{
                       quantityValue(subproduct) }}</span>
-                    <button mat-icon-button (click)="removeItemToCart(subproduct)"
+                    <button mat-icon-button (click)="storeService.removeItemToCart(subproduct)"
                       *ngIf="quantityValue(subproduct) > 0">
                       <mat-icon>delete</mat-icon>
                     </button>

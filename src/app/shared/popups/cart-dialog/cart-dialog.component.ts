@@ -1,4 +1,4 @@
-import { Component, Inject } from '@angular/core';
+import { Component, inject, Inject } from '@angular/core';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { CartStructure } from '../../../state/cart/cart.model';
 import { Store } from '@ngrx/store';
@@ -8,6 +8,7 @@ import { selectCartItems, selectCartTotal } from '../../../state/cart/cart.selec
 import { CommonModule } from '@angular/common';
 import { TranslateModule } from '@ngx-translate/core';
 import { MATERIAL_IMPORTS } from '../../files/material.component';
+import { StoreService } from '../../services/store.service';
 
 @Component({
   selector: 'app-cart-dialog',
@@ -19,6 +20,7 @@ import { MATERIAL_IMPORTS } from '../../files/material.component';
 export class CartDialogComponent {
   cartItems$!: Observable<CartStructure[]>;
   total$!: Observable<number>;
+  storeService:StoreService = inject(StoreService);
 
   constructor(
     @Inject(MAT_DIALOG_DATA) public data: any,
@@ -28,12 +30,4 @@ export class CartDialogComponent {
     this.total$ = this.store.select(selectCartTotal);
   }
 
-  addItemToCart(product: CartStructure) {
-    const itemForCart = { ...product, quantity: 1 };
-    this.store.dispatch(cartActions.addCart({ item: itemForCart }))
-  }
-
-  removeItemToCart(product: CartStructure) {
-    this.store.dispatch(cartActions.removeCart({ id: product.id }))
-  }
 }

@@ -2,41 +2,41 @@
   <h3 class="cart-title">🛒 Your Cart</h3>
 
   @if (cartItems$ | async; as cartItems) {
-    @if (cartItems.length > 0) {
-      <!-- 🛍️ Cart Items -->
-      @for (item of cartItems; track item.id) {
-        <div class="cart-item">
-          <div class="cart-item-info">
-            <span class="item-name">{{ item.name }}</span>
-            <span class="item-quantity"> x {{ item.quantity }}</span>
-          </div>
-          <span class="item-price">{{ item.price * item.quantity | currency:'INR' }}</span>
-          <span class="button-adjust">
-            <button mat-icon-button color="warn" (click)="storeService.addItemToCart(item)">
-              <mat-icon>add</mat-icon>
-            </button>
-            <button mat-icon-button color="warn" (click)="storeService.removeItemToCart(item)">
-              <mat-icon>delete</mat-icon>
-            </button>
-          </span>
-        </div>
-      }
+  @if (cartItems.length > 0) {
+  <!-- 🛍️ Cart Items -->
+  @for (item of cartItems; track item.id) {
+  <div class="cart-item">
+    <div class="cart-item-info">
+      <span class="item-name">{{ item.name }}</span>
+      <span class="item-quantity"> x {{ item.quantity }}</span>
+    </div>
+    <span class="item-price">{{ item.price * item.quantity | currency:'INR' }}</span>
+    <span class="button-adjust">
+      <button mat-icon-button color="warn" (click)="storeService.addItemToCart(item)">
+        <mat-icon>add</mat-icon>
+      </button>
+      <button mat-icon-button color="warn" (click)="storeService.removeItemToCart(item)">
+        <mat-icon>delete</mat-icon>
+      </button>
+    </span>
+  </div>
+  }
 
-      <!-- 💰 Total -->
-      <div class="cart-total">
-        <span>Total:</span>
-        <strong>{{ total$ | async | currency:'INR' }}</strong>
-      </div>
+  <!-- 💰 Total -->
+  <div class="cart-total">
+    <span>Total:</span>
+    <strong>{{ total$ | async | currency:'INR' }}</strong>
+  </div>
 
-      <!-- 🔁 Reset Cart -->
-      <div class="reset-cart-container">
-        <button mat-stroked-button color="warn" class="reset-cart-btn" (click)="storeService.resetCart()">
-          <mat-icon>refresh</mat-icon>
-          Reset Cart
-        </button>
-      </div>
-    } @else {
-      <div class="empty-cart">Your cart is empty.</div>
-    }
+  <!-- 🔁 Reset Cart -->
+  <div class="reset-cart-container">
+    <button mat-stroked-button color="warn" class="reset-cart-btn" (click)="storeService.resetCart()">
+      <mat-icon>refresh</mat-icon>
+      Reset Cart
+    </button>
+  </div>
+  } @else {
+  <div class="empty-cart">Your cart is empty.</div>
+  }
   }
 </div>

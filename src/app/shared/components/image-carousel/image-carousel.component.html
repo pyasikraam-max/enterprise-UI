@@ -1,36 +1,38 @@
-<div class="carousel-container" *ngIf="slides.length > 0">
-  <swiper-container
-    [slides-per-view]="1"
-    [space-between]="10"
-    [autoplay]="autoplay ? { delay: autoplayDelay, disableOnInteraction: false } : false"
-    [navigation]="showNavigation"
-    [loop]="loop"
-    [pagination]="showPagination ? { clickable: true } : false"
-    (mouseenter)="pauseAutoplay()"
-    (mouseleave)="resumeAutoplay()"
-    class="image-carousel">
-    
-    <swiper-slide *ngFor="let slide of slides; trackBy: trackBySlide" 
-                  class="carousel-slide"
-                  >
+@if(slides.length > 0){
+<div class="carousel-container">
+  <swiper-container [slides-per-view]="1" [space-between]="10"
+    [autoplay]="autoplay ? { delay: autoplayDelay, disableOnInteraction: false } : false" [navigation]="showNavigation"
+    [loop]="loop" [pagination]="showPagination ? { clickable: true } : false" (mouseenter)="pauseAutoplay()"
+    (mouseleave)="resumeAutoplay()" class="image-carousel">
+
+    @for (slide of slides; track $index) {
+    <swiper-slide class="carousel-slide">
       <div class="slide-content">
-        <img 
-          [src]="s3Url + slide.carousalImagePath" 
-          class="slide-image"
-          (error)="onImageError($event, slide)"
+        <img [src]="s3Url + slide.carousalImagePath" class="slide-image" (error)="onImageError($event, slide)"
           loading="lazy" />
-        
-        <div class="slide-overlay" *ngIf="slide.carousalTitle || slide.carousalSubTitle">
+
+        @if (slide.carousalTitle || slide.carousalSubTitle) {
+        <div class="slide-overlay">
           <div class="slide-text">
-            <h3 class="slide-title" *ngIf="slide.carousalTitle">{{ slide.carousalTitle }}</h3>
-            <p class="slide-description" *ngIf="slide.carousalSubTitle">{{ slide.carousalSubTitle }}</p>
+            @if (slide.carousalTitle) {
+            <h3 class="slide-title">{{ slide.carousalTitle }}</h3>
+            }
+            @if (slide.carousalSubTitle) {
+            <p class="slide-description">{{ slide.carousalSubTitle }}</p>
+            }
           </div>
         </div>
+        }
+
       </div>
     </swiper-slide>
+    }
   </swiper-container>
 </div>
+}
 
-<div class="no-slides-message" *ngIf="slides.length === 0">
+@if(slides.length === 0){
+<div class="no-slides-message">
   <p>No images to display</p>
 </div>
+}

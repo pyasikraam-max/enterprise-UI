@@ -1,7 +1,6 @@
 .cart-wrapper {
   background-color: #f9f7f4;
   height: calc(100% - 100px) !important;
-  overflow-y: auto;
   padding-bottom: 1rem;
 }
 
@@ -81,7 +80,8 @@
   justify-content: flex-end;
   padding: 10px 20px;
   z-index: 1;
-
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(6px);
 
   button {
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);

@@ -10,9 +10,11 @@
                         <mat-form-field appearance="outline" class="w-100 mb-3 field-width">
                             <mat-label>{{ 'landingPage.email-mob-title' | translate }}</mat-label>
                             <input matInput formControlName="email" type="email">
-                            <mat-error *ngIf="signinForm.get('email')?.hasError('emailInvalid')">
+                            @if(signinForm.get('email')?.hasError('emailInvalid')){
+                            <mat-error>
                                 {{ 'error.invalid-email-format' | translate }}
                             </mat-error>
+                            }
                         </mat-form-field>
                     </div>
                     <div class="col-12 d-flex justify-content-center align-items-center">
@@ -20,12 +22,15 @@
                             <mat-label>{{ 'landingPage.pass-title' | translate }}</mat-label>
                             <input matInput formControlName="password" type="password">
                         </mat-form-field>
-                        <mat-error *ngIf="signinForm.get('password')?.hasError('passwordStrength')">
+                        @if(signinForm.get('password')?.hasError('passwordStrength')){
+                        <mat-error>
                             {{ 'error.pass-strength' | translate }}
                         </mat-error>
+                        }
                     </div>
                     <div class="col-12">
-                        <button mat-raised-button color="primary" class="w-100" (click)="onSubmit()">{{ 'landingPage.sign-in' | translate }}</button>
+                        <button mat-raised-button color="primary" class="w-100" (click)="onSubmit()">{{
+                            'landingPage.sign-in' | translate }}</button>
                     </div>
                 </div>
             </div>

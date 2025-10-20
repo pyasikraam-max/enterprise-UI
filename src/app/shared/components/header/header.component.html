@@ -24,9 +24,11 @@
             <mat-label>Language</mat-label>
             <mat-select (selectionChange)="switchLang($event.value); showLang = false" [value]="currentLang"
               (closed)="showLang = false">
-              <mat-option *ngFor="let lang of languageOptions" [value]="lang.code">
+              @for (lang of languageOptions; track $index) {
+              <mat-option [value]="lang.code">
                 {{ lang.label }}
               </mat-option>
+              }
             </mat-select>
           </mat-form-field>
         </div>
@@ -59,24 +61,26 @@
 
         <!-- Menu Items -->
         @for (item of headerMenus; track $index) {
-        <ng-container *ngIf="item.label !== 'language'; else langMenu">
-          <div class="header-menu-item-mobile cursor-pointer" [class.active]="isActive(item)" (click)="redirection(item)">
-            {{ item.label | translate }}
-          </div>
-        </ng-container>
-        <ng-template #langMenu>
-          <div class="header-dropdown-position-device glass-dropdown">
-            <mat-form-field appearance="outline" class="w-100 m-0">
-              <mat-label>Language</mat-label>
-              <mat-select (selectionChange)="switchLang($event.value); showLangDevice = false" [value]="currentLang"
-                (closed)="showLangDevice = false">
-                <mat-option *ngFor="let lang of languageOptions" [value]="lang.code">
-                  {{ lang.label }}
-                </mat-option>
-              </mat-select>
-            </mat-form-field>
-          </div>
-        </ng-template>
+        @if(item.label !== 'language'){
+        <div class="header-menu-item-mobile cursor-pointer" [class.active]="isActive(item)" (click)="redirection(item)">
+          {{ item.label | translate }}
+        </div>
+        }
+        @else {
+        <div class="header-dropdown-position-device glass-dropdown">
+          <mat-form-field appearance="outline" class="w-100 m-0">
+            <mat-label>Language</mat-label>
+            <mat-select (selectionChange)="switchLang($event.value); showLangDevice = false" [value]="currentLang"
+              (closed)="showLangDevice = false">
+              @for (lang of languageOptions; track $index) {
+              <mat-option [value]="lang.code">
+                {{ lang.label }}
+              </mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+        </div>
+        }
         }
       </div>
       }

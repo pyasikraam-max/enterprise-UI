@@ -9,20 +9,23 @@
                 <!--About Section Part-->
                 <div class="col-12 pt-4">
                     <div class="row g-4 text-center justify-content-center">
-                        <div class="col-12 col-md-6 col-lg-4" *ngFor="let section of aboutSections"
-                            [attr.data-aos]="'fade-up'" [attr.data-aos-duration]="'1000'"
-                            [attr.data-aos-delay]="+section.delay">
-                            <div class="about-box p-4 rounded shadow" [ngStyle]="{'background':section.colorStyle,'border-left':'5px solid'+section.borderColorStyle}">
+                        @for (section of aboutSections; track $index) {
+                        <div class="col-12 col-md-6 col-lg-4" [attr.data-aos]="'fade-up'"
+                            [attr.data-aos-duration]="'1000'" [attr.data-aos-delay]="+section.delay">
+                            <div class="about-box p-4 rounded shadow"
+                                [ngStyle]="{'background':section.colorStyle,'border-left':'5px solid'+section.borderColorStyle}">
                                 <h4 class="mb-2">{{ section.aboutTitle }}</h4>
                                 <p class="about-text">{{ section.aboutSubTitle }}</p>
                             </div>
                         </div>
+                        }
                     </div>
                 </div>
 
                 <!--Menu Main Foods Part-->
-                <div class="col-12 col-md-4 p-3 common" *ngFor="let food of foods; let i = index" data-aos="fade-left"
-                    data-aos-duration="1000" [attr.data-aos-delay]="i * 600">
+                @for (food of foods; track $index) {
+                <div class="col-12 col-md-4 p-3 common" data-aos="fade-left" data-aos-duration="1000"
+                    [attr.data-aos-delay]="$index * 600">
                     <mat-card class="food-card height-100">
                         <img mat-card-image [src]="food.image" alt="{{food.name}}" class="food-image">
                         <mat-card-header>
@@ -37,24 +40,34 @@
                         </mat-card-actions>
                     </mat-card>
                 </div>
+                }
 
                 <!--Banner Section Part-->
-                <ng-container *ngIf="bannerContent">
+                @if(bannerContent){
                 <div class="col-12 pt-2 " [attr.data-aos]="'fade-left'" [attr.data-aos-duration]="'5000'">
                     <div class="france-banner-text">
-                        <p *ngIf="bannerContent?.bannerTitle" class="banner-subtitle">{{ bannerContent?.bannerTitle }}</p>
-                        <p *ngIf="bannerContent?.bannerSubTitle" class="banner-title">{{ bannerContent?.bannerSubTitle }}</p>
-                        <p *ngIf="bannerContent?.description" class="banner-description">{{ bannerContent?.description }}
-                        </p>
-                        <button *ngIf="bannerContent?.buttonText" class="banner-btn" mat-icon-button
-                            aria-label="Banner button">
+                        @if (bannerContent?.bannerTitle) {
+                        <p class="banner-subtitle">{{ bannerContent.bannerTitle }}</p>
+                        } @if (bannerContent?.bannerSubTitle) {
+                        <p class="banner-title">{{ bannerContent.bannerSubTitle }}</p>
+                        } @if (bannerContent?.description) {
+                        <p class="banner-description">{{ bannerContent.description }}</p>
+                        }
+
+                        @if(bannerContent?.buttonText){
+                        <button class="banner-btn" mat-icon-button aria-label="Banner button">
                             {{ bannerContent?.buttonText }}
                         </button>
+                        }
+
                     </div>
-                    <img *ngIf="bannerContent?.bannerImagePath" [src]="s3Url+bannerContent?.bannerImagePath" alt="Landing Page Image"
+                    @if(bannerContent?.bannerImagePath){
+                    <img [src]="s3Url+bannerContent?.bannerImagePath" alt="Landing Page Image"
                         class="img-fluid landingpage-image france-banner-img">
+                    }
+
                 </div>
-                </ng-container>
+                }
 
             </div>
         </div>

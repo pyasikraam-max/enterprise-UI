@@ -1,10 +1,12 @@
 <div class="w-100 g-0 cart-wrapper">
   <div class="row g-0">
-    <div *ngIf="groupedMenu?.length == 0" class="col-12 d-flex justify-content-center align-items-center">
+    @if(groupedMenu?.length == 0){
+    <div class="col-12 d-flex justify-content-center align-items-center">
       <span class="text-center p-3 coming-soon-text">
         We will be back soon with the menu!
       </span>
     </div>
+    }
 
     <div class="cart-icon-wrapper">
       <button mat-fab color="primary" (click)="openCartDialog()">
@@ -14,19 +16,22 @@
 
     <!-- Menu Accordion -->
     <mat-accordion multi>
-      <mat-expansion-panel *ngFor="let section of groupedMenu">
+      @for (section of groupedMenu; track $index) {
+      <mat-expansion-panel>
         <mat-expansion-panel-header>
           <mat-panel-title>{{ section.sectionName }}</mat-panel-title>
         </mat-expansion-panel-header>
 
         <mat-accordion multi>
-          <mat-expansion-panel *ngFor="let product of section.Products" [expanded]="false">
+          @for (product of section.Products; track $index) {
+          <mat-expansion-panel [expanded]="false">
             <mat-expansion-panel-header>
               <mat-panel-title>{{ product.name }}</mat-panel-title>
             </mat-expansion-panel-header>
 
             <div class="subproducts-container">
-              <div *ngFor="let subproduct of product.Subproducts;let i = index;" class="subproduct-card">
+              @for (subproduct of product.Subproducts; track $index) {
+              <div class="subproduct-card">
                 <div class="subproduct-image">
                   <img [src]="s3Url + '/' + subproduct.imagePath" alt="Subproduct Image"
                     (load)="subproduct.loaded = true" [hidden]="!subproduct.loaded" />
@@ -38,23 +43,34 @@
                     <button mat-stroked-button color="primary" (click)="storeService.addItemToCart(subproduct)">
                       Add to Cart
                     </button>
-                    <span style="place-content: center;margin-left: 10px;" *ngIf="quantityValue(subproduct) > 0">{{
+                    @if(quantityValue(subproduct) > 0){
+                    <span style="place-content: center;margin-left: 10px;">{{
                       quantityValue(subproduct) }}</span>
-                    <button mat-icon-button (click)="storeService.removeItemToCart(subproduct)"
-                      *ngIf="quantityValue(subproduct) > 0">
+                    }
+
+                    @if(quantityValue(subproduct) > 0){
+                    <button mat-icon-button (click)="storeService.removeItemToCart(subproduct)">
                       <mat-icon>delete</mat-icon>
                     </button>
+                    }
+
                   </div>
                 </div>
               </div>
+              }
 
-              <div *ngIf="!product?.Subproducts?.length" class="no-subproducts">
+              @if(!product?.Subproducts?.length){
+              <div class="no-subproducts">
                 No subproducts available
               </div>
+              }
+
             </div>
           </mat-expansion-panel>
+          }
         </mat-accordion>
       </mat-expansion-panel>
+      }
     </mat-accordion>
 
   </div>

@@ -13,12 +13,12 @@ register();
  * with navigation controls and automatic sliding capabilities.
  */
 @Component({
-    selector: 'app-image-carousel',
-    standalone:true,
-    imports: [CommonModule],
-    schemas: [CUSTOM_ELEMENTS_SCHEMA],
-    templateUrl: './image-carousel.component.html',
-    styleUrl: './image-carousel.component.scss'
+  selector: 'app-image-carousel',
+  standalone: true,
+  imports: [CommonModule],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  templateUrl: './image-carousel.component.html',
+  styleUrl: './image-carousel.component.scss'
 })
 export class ImageCarouselComponent implements OnInit, OnDestroy {
 
@@ -31,8 +31,8 @@ export class ImageCarouselComponent implements OnInit, OnDestroy {
   s3Url = environment.s3Url;
   @ViewChild('swiper', { static: false }) swiperRef!: ElementRef;
 
-  constructor(private renderer: Renderer2){}
-  ngOnInit(): void {   
+  constructor(private renderer: Renderer2) { }
+  ngOnInit(): void {
     this.validateSlides();
   }
 
@@ -60,14 +60,14 @@ export class ImageCarouselComponent implements OnInit, OnDestroy {
     swiperEl?.swiper?.autoplay.start();
   }
 
-  
+
   /**
    * Component cleanup lifecycle hook
    */
   ngOnDestroy(): void {
     // Clean up any subscriptions or intervals if needed
   }
-  
+
   /**
    * Validates that all slides have required data
    */
@@ -82,12 +82,12 @@ export class ImageCarouselComponent implements OnInit, OnDestroy {
       // }
       return true;
     });
-    
+
     if (this.slides.length === 0) {
       console.error('No valid slides provided to carousel component');
     }
   }
-  
+
   /**
    * Handles slide click events
    * 
@@ -98,7 +98,7 @@ export class ImageCarouselComponent implements OnInit, OnDestroy {
   //     window.open(slide.link, '_blank');
   //   }
   // }
-  
+
   /**
    * Handles image loading errors by providing fallback
    * 
@@ -119,28 +119,24 @@ export class ImageCarouselComponent implements OnInit, OnDestroy {
       gradient.addColorStop(1, '#bbdefb');
       ctx.fillStyle = gradient;
       ctx.fillRect(0, 0, 800, 400);
-      
+
       // Add text
       ctx.fillStyle = '#666';
       ctx.font = '24px Arial';
       ctx.textAlign = 'center';
       ctx.fillText('Image not available', 400, 200);
-      
+
       event.target.src = canvas.toDataURL();
     }
   }
-  
+
   /**
-   * TrackBy function for ngFor to improve performance
    * 
    * @param index - Index of the slide
    * @param slide - The slide object
    * @returns Unique identifier for the slide
    */
-  trackBySlide(index: number, slide: CarouselSlide): string {
-    return slide.carousalImagePath || index.toString();
-  }
-  
+
   /**
    * Gets the swiper configuration object
    * 

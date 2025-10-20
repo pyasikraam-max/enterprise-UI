@@ -2,20 +2,19 @@
   <div class="row">
     <div class="col-12">
       <h1 class="text-responsive-lg text-center mb-responsive">{{ 'landingPage.recipes' | translate }}</h1>
-      
+
       <!-- Recipe Selection -->
-      <div class="row" *ngIf="!selectedRecipe">
-        <div class="col-12 col-md-6 col-lg-4" *ngFor="let recipe of recipes">
+      @if(!selectedRecipe){
+      <div class="row">
+        @for (recipe of recipes; track $index) {
+        <div class="col-12 col-md-6 col-lg-4">
           <div class="card recipe-card mb-4" (click)="selectRecipe(recipe)">
-            <img 
-              [src]="recipe.imageUrl" 
-              [alt]="recipe.name"
-              class="card-img-top img-responsive"
+            <img [src]="recipe.imageUrl" [alt]="recipe.name" class="card-img-top img-responsive"
               style="height: 200px; object-fit: cover;">
             <div class="card-body">
               <h5 class="card-title text-responsive-md">{{ recipe.name }}</h5>
               <p class="card-text text-responsive-sm">{{ recipe.description }}</p>
-              
+
               <div class="recipe-meta">
                 <div class="row text-center">
                   <div class="col-4">
@@ -32,36 +31,36 @@
                   </div>
                 </div>
               </div>
-              
+
               <div class="text-center mt-3">
                 <span class="badge bg-primary">Total: {{ getTotalTime(recipe) }}min</span>
               </div>
             </div>
           </div>
         </div>
+        }
       </div>
-      
+      }
+
       <!-- Recipe Detail View -->
-      <div class="row" *ngIf="selectedRecipe">
+      @if(selectedRecipe){
+      <div class="row">
         <div class="col-12">
           <button class="btn btn-outline-secondary mb-3" (click)="clearSelection()">
             <i class="fas fa-arrow-left me-2"></i>Back to Recipes
           </button>
-          
+
           <div class="card recipe-detail">
             <div class="row g-0">
               <div class="col-md-6">
-                <img 
-                  [src]="selectedRecipe.imageUrl" 
-                  [alt]="selectedRecipe.name"
-                  class="img-fluid rounded-start h-100"
+                <img [src]="selectedRecipe.imageUrl" [alt]="selectedRecipe.name" class="img-fluid rounded-start h-100"
                   style="object-fit: cover; min-height: 300px;">
               </div>
               <div class="col-md-6">
                 <div class="card-body">
                   <h2 class="card-title text-responsive-lg">{{ selectedRecipe.name }}</h2>
                   <p class="card-text text-responsive-md">{{ selectedRecipe.description }}</p>
-                  
+
                   <div class="recipe-meta mb-4">
                     <div class="row text-center">
                       <div class="col-4">
@@ -78,19 +77,23 @@
                       </div>
                     </div>
                   </div>
-                  
+
                   <h4>Ingredients</h4>
                   <ul class="list-group list-group-flush mb-4">
-                    <li class="list-group-item" *ngFor="let ingredient of selectedRecipe.ingredients">
+                    @for (ingredient of selectedRecipe.ingredients; track $index) {
+                    <li class="list-group-item">
                       {{ ingredient }}
                     </li>
+                    }
                   </ul>
-                  
+
                   <h4>Instructions</h4>
                   <ol class="recipe-instructions">
-                    <li *ngFor="let instruction of selectedRecipe.instructions" class="mb-2">
+                    @for (instruction of selectedRecipe.instructions; track $index) {
+                    <li class="mb-2">
                       {{ instruction }}
                     </li>
+                    }
                   </ol>
                 </div>
               </div>
@@ -98,9 +101,11 @@
           </div>
         </div>
       </div>
-      
+      }
+
       <!-- No Recipes Message -->
-      <div class="row" *ngIf="recipes.length === 0">
+      @if(recipes.length === 0){
+      <div class="row">
         <div class="col-12 text-center">
           <div class="alert alert-info">
             <h4>No recipes available</h4>
@@ -108,6 +113,7 @@
           </div>
         </div>
       </div>
+      }
     </div>
   </div>
 </div>

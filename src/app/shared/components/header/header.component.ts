@@ -50,7 +50,7 @@ export class HeaderComponent {
     this.router.events.subscribe(event => {
       // Only update on NavigationEnd
       if (event instanceof NavigationEnd) {
-        this.currentRoute = this.router.url;
+        this.currentRoute = this.router.url === '/' ? '/home' : this.router.url;
       }
     });
   }

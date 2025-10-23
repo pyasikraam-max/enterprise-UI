@@ -32,7 +32,8 @@ export class ProductsComponent implements OnInit {
   total$: any;
   vals!: number;
   cartItems!: CartStructure[];
-  storeService:StoreService = inject(StoreService);
+  storeService: StoreService = inject(StoreService);
+  workerData: any = {};
   constructor(private productService: ProductService, private store: Store, private dialog: MatDialog) {
     this.cartItems$ = this.store.select(selectCartItems);
     this.total$ = this.store.select(selectCartTotal);
@@ -46,7 +47,22 @@ export class ProductsComponent implements OnInit {
     this.productService.getProducts(companyId).subscribe((data: any) => {
       console.log('Menu items loaded:', _.groupBy(data, 'group'));
       this.groupedMenu = data.products;
-      this.loading = false;
+
+      if (typeof Worker !== 'undefined') {
+        const worker = new Worker(new URL('../../../app.worker', import.meta.url));
+        worker.postMessage(this.groupedMenu);
+        this.loading = false;
+
+
+        worker.onmessage = ({ data }) => {
+          console.log('Sum is', data);
+          this.workerData = data;
+          worker.terminate(); // stop the worker when done
+        };
+      } else {
+        console.log('Web Workers not supported in this environment.');
+      }
+
     }, error => {
       console.error('Error loading menu items:', error);
       this.loading = false;

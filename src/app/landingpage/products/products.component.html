@@ -1,5 +1,5 @@
 <div class="w-100 g-0 cart-wrapper">
-  <div class="row g-0">
+  <div class="row g-0 full-height">
     @if(groupedMenu?.length == 0){
     <div class="col-12 d-flex justify-content-center align-items-center">
       <span class="text-center p-3 coming-soon-text">
@@ -8,14 +8,38 @@
     </div>
     }
 
-    <div class="cart-icon-wrapper">
-      <button mat-fab color="primary" (click)="openCartDialog()">
-        <mat-icon>shopping_cart</mat-icon>
-      </button>
+    <div class="col-12">
+      <div class="menu-stats">
+        <!-- 👇 NEW wrapper for the left side -->
+        <div class="stats-group">
+          <span class="stat-item">
+            <mat-icon class="d-flex align-items-center justify-content-center">view_list</mat-icon>
+            Sections: {{ workerData.noOfSections }}
+          </span>
+          <span class="divider"></span>
+          <span class="stat-item">
+            <mat-icon class="d-flex align-items-center justify-content-center">category</mat-icon>
+            Products: {{ workerData.noOfProducts }}
+          </span>
+          <span class="divider"></span>
+          <span class="stat-item">
+            <mat-icon class="d-flex align-items-center justify-content-center">inventory_2</mat-icon>
+            Sub Products: {{ workerData.noOfSubProducts }}
+          </span>
+        </div>
+
+        <!-- 👇 NEW wrapper for the right side -->
+        <div class="cart-icon-wrapper">
+          <button mat-fab color="primary" class="tiny-fab" (click)="openCartDialog()">
+            <mat-icon>shopping_cart</mat-icon>
+          </button>
+        </div>
+      </div>
+
     </div>
 
     <!-- Menu Accordion -->
-    <mat-accordion multi>
+    <mat-accordion multi class="scroll-adjust">
       @for (section of groupedMenu; track $index) {
       <mat-expansion-panel>
         <mat-expansion-panel-header>

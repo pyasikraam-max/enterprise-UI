@@ -153,3 +153,12 @@
     }
   }
 }
+
+// 📱 Mobile Styles
+@media (max-width: 480px) {
+  .menu-stats {
+  .stats-group {
+    gap: 8px;
+  }
+}
+}
